@@ -66,7 +66,7 @@ docker run --name cinemaplanet-container --rm -p 8000:8000 cinemaplanet
 
 ### 3️⃣ Open:
 
-👉 http://localhost:8000/movies
+👉 http://localhost:8000/docs
 
 ## 🧩 Endpoints
 
