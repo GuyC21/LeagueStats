@@ -102,7 +102,7 @@ Run it with:
 python seed.py
 ```
 
-### 🧪 Tests
+## 🧪 Tests
 
 This project includes **pytest** tests to verify that all main API routes work as expected. The tests use FastAPI’s built-in TestClient to simulate real HTTP requests entirely in memory - no server startup required.
 
@@ -114,7 +114,7 @@ python -m pytest
 docker run --rm cinemaplanet python -m pytest
 ```
 
-### ✅ What’s tested:
+## ✅ What’s tested:
 
 1. POST /movies - verifies that a new movie (with auto-generated ID) can be created.
 2. GET /movies - checks that the list of movies is returned correctly.
