@@ -91,10 +91,7 @@ This project includes an ETL script powered by Typer to manage data ingestion.
 ## 🎬 Seed Command
 
 Reads the tmdb_5000_movies.csv file and intelligently imports movies into the SQLite database.
-
-1. Idempotent: It checks existing IDs before inserting, so you can run it multiple times without creating duplicates.
-
-2. Robust: Handles parsing errors gracefully.
+It checks existing IDs before inserting, so you can run it multiple times without creating duplicates.
 
 Run it with:
 
@@ -114,7 +111,7 @@ python -m pytest
 docker run --rm cinemaplanet python -m pytest
 ```
 
-## ✅ What’s tested:
+### ✅ What’s tested:
 
 1. POST /movies - verifies that a new movie (with auto-generated ID) can be created.
 2. GET /movies - checks that the list of movies is returned correctly.
