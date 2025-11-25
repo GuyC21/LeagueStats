@@ -37,28 +37,24 @@ source .venv/bin/activate
 ### 2️⃣ Setup Environment
 
 ```bash
-python seed.py
+python -m app.seed
 ```
 
 ### 3 Run The Server
 
 ```bash
-python -m uvicorn main:app --reload
+python -m uvicorn app.main:app --reload
 ```
 
 ## 🐳 Run with Docker
 
 ### 1️⃣ Build the Docker image
 
-This build process includes automatic data seeding, so your container starts with a populated database.
-
 ```bash
 docker build -t cinemaplanet .
 ```
 
 ### 2️⃣ Run the container
-
-Map port 8000 of the container to port 8000 on your machine.
 
 ```bash
 docker run --name cinemaplanet-container --rm -p 8000:8000 cinemaplanet
@@ -80,9 +76,11 @@ docker run --name cinemaplanet-container --rm -p 8000:8000 cinemaplanet
 
 ## Example POST request (using curl):
 
+```bash
 curl -X POST "[http://127.0.0.1:8000/movies/](http://127.0.0.1:8000/movies/)" \
  -H "Content-Type: application/json" \
  -d '{"title": "Oppenheimer", "year": 2023, "rating": 9.0, "genre": "Drama"}'
+```
 
 ### 🌱 Database Management (Typer CLI)
 
@@ -96,7 +94,7 @@ It checks existing IDs before inserting, so you can run it multiple times withou
 Run it with:
 
 ```bash
-python seed.py
+python -m app.seed
 ```
 
 ## 🧪 Tests
