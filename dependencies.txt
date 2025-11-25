@@ -1,7 +1,0 @@
-fastapi
-uvicorn
-sqlmodel
-typer
-pytest
-requests
-httpx

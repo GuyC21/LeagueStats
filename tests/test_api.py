@@ -3,9 +3,9 @@ from fastapi.testclient import TestClient
 from sqlmodel import Session, SQLModel, create_engine, select
 from sqlmodel.pool import StaticPool
 
-from main import app 
-from database import get_session
-from models import Movie
+from app.main import app 
+from app.database import get_session
+from app.models import Movie
 
 sqlite_file_name = "database.db"
 sqlite_url = "sqlite://"

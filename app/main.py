@@ -2,8 +2,8 @@ from fastapi import FastAPI, HTTPException, Depends
 from sqlmodel import Session, select
 from typing import List
 from contextlib import asynccontextmanager
-from database import create_db_and_tables, get_session
-from models import Movie, MovieCreate, MovieUpdate
+from app.database import create_db_and_tables, get_session
+from app.models import Movie, MovieCreate, MovieUpdate
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):

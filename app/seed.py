@@ -2,13 +2,15 @@ import csv
 import json
 import typer
 from sqlmodel import Session, select
-from database import engine, create_db_and_tables
-from models import Movie
+from app.database import engine, create_db_and_tables
+from app.models import Movie
+import os
 
 def main():
     create_db_and_tables()
     
-    file_path = "tmdb_5000_movies.csv"
+    BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    file_path = os.path.join(BASE_DIR, "data", "tmdb_5000_movies.csv")
     print(f"Seeding data from {file_path}...")
     
     movies_to_add = []
