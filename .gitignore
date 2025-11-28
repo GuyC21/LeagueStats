@@ -4,3 +4,7 @@ __pycache__/
 *.pyc
 .pytest_cache/
 data/database.db
+*.egg-info/
+build/
+dist/
+bdist.win-amd64
