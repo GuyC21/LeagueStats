@@ -96,6 +96,24 @@ uvicorn app.main:app --reload
 
 ## 🧪 Running Tests
 
+You can run the full test suite either locally or inside a Docker container. Running in Docker is recommended to ensure the environment matches production exactly.
+
+### Option A: Run in Docker (Recommended)
+
+This requires no local setup (no python or pip install needed).
+
+```bash
+# Run tests inside the container and show results
+docker run --rm cinemaplanet:v1 pytest
+
+# Run with verbose output to see each test case
+docker run --rm cinemaplanet:v1 pytest -v
+```
+
+### Option B: Run Locally
+
+Requires dependencies to be installed locally.
+
 ```Bash
 pytest
 ```
