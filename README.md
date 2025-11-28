@@ -1,120 +1,111 @@
-# CinemaPlanet API
+# CinemaPlanet API 🎬
 
-A **CRUD API** built with **FastAPI**, **SQLModel**, and **SQLite**.
-The API allows users to list, create, update, and delete movies from a curated catalogue, supporting both local development and Dockerized deployment.
+A professional-grade Movie Management API built with **FastAPI**, **SQLModel**, and **Docker**.
+Designed to demonstrate advanced software architecture patterns, including Service-Oriented Architecture (SOA), dependency injection, and containerization.
 
-## 🧭 Project Overview
+## 🚀 Features
 
-| Component            | Description                                         |
-| :------------------- | :-------------------------------------------------- |
-| **Framework**        | **FastAPI** - high-performance Python web framework |
-| **ORM Layer**        | **SQLModel** - combines SQLAlchemy + Pydantic       |
-| **Database**         | **SQLite** (file-based persistence)                 |
-| **Environment Tool** | **uv** - fast Python package & environment manager  |
-| **Testing**          | **pytest** + FastAPI TestClient                     |
-| **CLI Utility**      | **Typer** - for database seeding and ETL tasks      |
-| **Data Source**      | TMDB 5000 Movies Dataset (`.csv`)                   |
+- **RESTful API**: Fully compliant REST endpoints for CRUD operations on movies.
+- **Modular Architecture**: Separation of concerns using Routers, Controllers (CRUD), Schemas (Pydantic), and Models (SQLModel).
+- **Database**: SQLite for development, ready for PostgreSQL scaling.
+- **Validation**: Robust data validation using Pydantic V2.
+- **Containerization**: Production-ready Docker support.
+- **Testing**: Comprehensive test suite covering happy paths, edge cases, and pagination.
 
----
+## 🛠️ Tech Stack
 
-## 🚀 Run Locally
+- **Language**: Python 3.13+
+- **Framework**: FastAPI
+- **ORM**: SQLModel (SQLAlchemy + Pydantic)
+- **Settings Management**: Pydantic Settings
+- **Testing**: Pytest
+- **Package Manager**: uv (optional) / pip
 
-### 1️⃣ Setup Environment
+## 📂 Project Structure
 
-This project uses **uv** for high-performance dependency management.
-
-```bash
-# Initialize and sync dependencies
-uv sync
-
-# Activate the virtual environment
-# Windows:
-.venv\Scripts\activate
-# Mac/Linux:
-source .venv/bin/activate
+```text
+cinemaplanet/
+├── app/
+│   ├── api/            # API Route Handlers (Interface Layer)
+│   ├── core/           # Configuration & Security (Environment vars)
+│   ├── crud/           # Database Logic (Business Logic Layer)
+│   ├── db/             # Database Connection & Session management
+│   ├── models/         # Database Table Definitions
+│   ├── schemas/        # Pydantic Data Transfer Objects (DTOs)
+│   ├── main.py         # Application Entrypoint
+│   └── seed.py         # Database Seeding Script
+├── data/               # SQLite database storage
+├── tests/              # Pytest Test Suite
+├── Dockerfile          # Container definition
+├── pyproject.toml      # Dependencies
+└── README.md           # Documentation
 ```
 
-### 2️⃣ Setup Environment
+## ⚡ Getting Started
 
-```bash
+### Option A: Run with Docker (Recommended)
+
+The easiest way to run the application is using Docker, which handles all dependencies and database seeding automatically.
+
+1. Build the image:
+
+```Bash
+docker build -t cinemaplanet:v1 .
+```
+
+2. Run the container:
+
+```Bash
+# Runs on port 8000 in detached mode
+docker run -d -p 8000:8000 --name cinema-container cinemaplanet:v1
+```
+
+3. Access the API Open your browser to: http://localhost:8000/docs
+4. Stop the Container:
+
+```Bash
+docker rm -f cinema-container
+```
+
+### Option B: Run Locally (Development)
+
+1. Install Dependencies
+
+```Bash
+uv pip install .
+```
+
+2. Configure Environment Create a .env file in the root directory (optional, defaults are provided in app/core/config.py):
+
+```Bash
+PROJECT_NAME="CinemaPlanet"
+DATABASE_URL="sqlite:///./data/database.db"
+```
+
+3. Seed the Database
+
+```Bash
 python -m app.seed
 ```
 
-### 3 Run The Server
+4. Run the server:
 
-```bash
-python -m uvicorn app.main:app --reload
+```Bash
+uvicorn app.main:app --reload
 ```
 
-## 🐳 Run with Docker
+## 🧪 Running Tests
 
-### 1️⃣ Build the Docker image
-
-```bash
-docker build -t cinemaplanet .
+```Bash
+pytest
 ```
 
-### 2️⃣ Run the container
+### 📝 API Endpoints
 
-```bash
-docker run --name cinemaplanet-container --rm -p 8000:8000 cinemaplanet
-```
-
-### 3️⃣ Open:
-
-👉 http://localhost:8000/docs
-
-## 🧩 Endpoints
-
-| Method     | Path         | Description                          |
-| :--------- | :----------- | :----------------------------------- |
-| **POST**   | /movies/     | Add a new movie to the catalogue     |
-| **GET**    | /movies/{id} | Retrieve details of a specific movie |
-| **GET**    | /movies/     | Retrieve a list of movies            |
-| **PUT**    | /movies/{id} | Update an existing movie's details   |
-| **DELETE** | /movies/{id} | Permanently delete a movie           |
-
-## Example POST request (using curl):
-
-```bash
-curl -X POST "[http://127.0.0.1:8000/movies/](http://127.0.0.1:8000/movies/)" \
- -H "Content-Type: application/json" \
- -d '{"title": "Oppenheimer", "year": 2023, "rating": 9.0, "genre": "Drama"}'
-```
-
-### 🌱 Database Management (Typer CLI)
-
-This project includes an ETL script powered by Typer to manage data ingestion.
-
-## 🎬 Seed Command
-
-Reads the tmdb_5000_movies.csv file and intelligently imports movies into the SQLite database.
-It checks existing IDs before inserting, so you can run it multiple times without creating duplicates.
-
-Run it with:
-
-```bash
-python -m app.seed
-```
-
-## 🧪 Tests
-
-This project includes **pytest** tests to verify that all main API routes work as expected. The tests use FastAPI’s built-in TestClient to simulate real HTTP requests entirely in memory - no server startup required.
-
-```bash
-# Run locally
-python -m pytest
-
-# Run inside Docker (Verification)
-docker run --rm cinemaplanet python -m pytest
-```
-
-### ✅ What’s tested:
-
-1. POST /movies - verifies that a new movie (with auto-generated ID) can be created.
-2. GET /movies - checks that the list of movies is returned correctly.
-3. GET /movies/{id} - ensures individual movie retrieval works (and returns 404 for missing IDs).
-4. PUT /movies/{id} - ensures that an existing movie can be updated.
-5. DELETE /movies/{id} - confirms that a movie can be deleted successfully.
-
-Detailed results are displayed directly in the terminal after running the command.
+| Method     | Path                | Description                     |
+| :--------- | :------------------ | :------------------------------ |
+| **GET**    | /api/v1/movies/     | List movies                     |
+| **GET**    | /api/v1/movies/{id} | Get details of a specific movie |
+| **POST**   | /api/v1/movies/     | Create a new movie              |
+| **PUT**    | /api/v1/movies/{id} | Update an existing movie        |
+| **DELETE** | /api/v1/movies/{id} | Permanently delete a movie      |
