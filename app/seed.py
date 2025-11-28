@@ -1,70 +1,36 @@
-import csv
-import json
-import typer
+import logging
 from sqlmodel import Session, select
-from app.database import engine, create_db_and_tables
+from app.db.session import engine, create_db_and_tables  
 from app.models import Movie
-import os
 
-def main():
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+
+def create_movies():
     create_db_and_tables()
     
-    BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    file_path = os.path.join(BASE_DIR, "data", "tmdb_5000_movies.csv")
-    print(f"Seeding data from {file_path}...")
-    
-    movies_to_add = []
-    
     with Session(engine) as session:
-        existing_ids = set(session.exec(select(Movie.id)).all())
-        print(f"Found {len(existing_ids)} existing movies in DB.")
+        # Check if we already have data to avoid duplicates
+        existing_movies = session.exec(select(Movie)).first()
+        if existing_movies:
+            logger.info("Database already seeded.")
+            return
 
-        with open(file_path, mode='r', encoding='utf-8') as f:
-            reader = csv.DictReader(f)
-            
-            for row in reader:
-                try:
-                    movie_id = int(row["id"]) if row["id"] else None
-                except ValueError:
-                    continue
-                
-                if movie_id in existing_ids:
-                    continue  
-
-                
-                release_date = row.get("release_date", "")
-                year = None
-                if release_date and len(release_date) >= 4:
-                    try:
-                        year = int(release_date[:4])
-                    except ValueError:
-                        pass
-
-                genre_json = row.get("genres", "[]")
-                primary_genre = None
-                try:
-                    genres = json.loads(genre_json)
-                    if genres and isinstance(genres, list) and len(genres) > 0:
-                        primary_genre = genres[0].get("name")
-                except json.JSONDecodeError:
-                    pass
-
-                movie = Movie(
-                    id=movie_id,
-                    title=row["title"],
-                    overview=row["overview"],
-                    rating=float(row["vote_average"]) if row["vote_average"] else 0.0,
-                    year=year,
-                    genre=primary_genre
-                )
-                movies_to_add.append(movie)
+        logger.info("Seeding database with initial movies...")
         
-        if movies_to_add:
-            session.add_all(movies_to_add)
-            session.commit()
-            print(f"Successfully added {len(movies_to_add)} new movies!")
-        else:
-            print("No new movies to add. Database is up to date.")
+        movies = [
+            Movie(title="Inception", year=2010, rating=8.8, genre="Sci-Fi", overview="A thief who steals corporate secrets through the use of dream-sharing technology."),
+            Movie(title="The Matrix", year=1999, rating=8.7, genre="Sci-Fi", overview="A computer hacker learns from mysterious rebels about the true nature of his reality."),
+            Movie(title="Interstellar", year=2014, rating=8.6, genre="Sci-Fi", overview="A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival."),
+            Movie(title="The Dark Knight", year=2008, rating=9.0, genre="Action", overview="When the menace known as the Joker wreaks havoc and chaos on the people of Gotham."),
+            Movie(title="Pulp Fiction", year=1994, rating=8.9, genre="Crime", overview="The lives of two mob hitmen, a boxer, a gangster and his wife, and a pair of diner bandits intertwine.")
+        ]
+        
+        for movie in movies:
+            session.add(movie)
+        
+        session.commit()
+        logger.info("Database seeded successfully!")
 
 if __name__ == "__main__":
-    typer.run(main)
+    create_movies()
