@@ -46,45 +46,45 @@ cinemaplanet/
 ### Option A: Run with Docker (Recommended)
 
 The easiest way to run the application is using Docker, which handles all dependencies and database seeding automatically.
+_No local Python setup required._
 
-1. Build the image:
-
-```Bash
-docker build -t cinemaplanet:v1 .
-```
-
-2. Run the container:
-
-```Bash
-# Runs on port 8000 in detached mode
-docker run -d -p 8000:8000 --name cinema-container cinemaplanet:v1
-```
-
-3. Access the API Open your browser to: http://localhost:8000/docs
-4. Stop the Container:
-
-```Bash
-docker rm -f cinema-container
-```
+1.  **Build & Run** (Auto-seeds the database)
+    ```bash
+    docker build -t cinemaplanet:v1 .
+    docker run -d -p 8000:8000 --name cinema-container cinemaplanet:v1
+    ```
+2.  **Access API**: [http://localhost:8000/docs]
+3.  **Run Tests inside Docker**:
+    ```bash
+    docker run --rm cinemaplanet:v1 pytest
+    ```
 
 ### Option B: Run Locally (Development)
 
-1. Install Dependencies
+**1. Create the Environment (using uv)**
+To strictly follow modern Python standards, create a virtual environment first:
 
-```Bash
+```bash
+# Install uv if needed
+pip install uv
+
+# Create virtual environment
+uv venv
+
+# Activate it
+# On Windows:
+.venv\Scripts\activate
+# On Mac/Linux:
+source .venv/bin/activate
+
+# Install dependencies
 uv pip install .
 ```
 
-2. Configure Environment Create a .env file in the root directory (optional, defaults are provided in app/core/config.py):
+2. Setup Database & Seed (Bonus) This project includes a bonus script to pre-populate your database with initial movie data.
 
 ```Bash
-PROJECT_NAME="CinemaPlanet"
-DATABASE_URL="sqlite:///./data/database.db"
-```
-
-3. Seed the Database
-
-```Bash
+# Run the seed script
 python -m app.seed
 ```
 
