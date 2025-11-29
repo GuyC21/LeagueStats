@@ -5,7 +5,7 @@ Designed to demonstrate advanced software architecture patterns, including Servi
 
 ## 🚀 Features
 
-- **RESTful API**: Fully compliant REST endpoints for CRUD operations on movies.
+- **RESTful API**: Fully compliant REST endpoints for CRUD operations on movies (built with **FastAPI**).
 - **Modular Architecture**: Separation of concerns using Routers, Controllers (CRUD), Schemas (Pydantic), and Models (SQLModel).
 - **Database**: SQLite for development.
 - **Validation**: Robust data validation using Pydantic V2.
