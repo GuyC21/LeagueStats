@@ -1,36 +1,82 @@
+import csv
+import json
 import logging
+import os
 from sqlmodel import Session, select
-from app.db.session import engine, create_db_and_tables  
+from app.db.session import engine, create_db_and_tables
 from app.models import Movie
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
+# Correct path to the CSV file
+CSV_FILE_PATH = os.path.join(os.path.dirname(__file__), "../data/tmdb_5000_movies.csv")
+
+def parse_genre(json_str: str) -> str:
+    """Parses the JSON string from the CSV to extract the first genre name."""
+    try:
+        genres = json.loads(json_str)
+        if isinstance(genres, list) and len(genres) > 0:
+            return genres[0].get("name", "Unknown")
+    except json.JSONDecodeError:
+        pass
+    return "Unknown"
+
+def parse_year(date_str: str) -> int | None:
+    """Extracts the year from a date string (YYYY-MM-DD)."""
+    if not date_str:
+        return None
+    try:
+        # Assuming format is YYYY-MM-DD
+        return int(date_str.split("-")[0])
+    except (ValueError, IndexError):
+        return None
+
 def create_movies():
     create_db_and_tables()
     
     with Session(engine) as session:
-        # Check if we already have data to avoid duplicates
-        existing_movies = session.exec(select(Movie)).first()
-        if existing_movies:
-            logger.info("Database already seeded.")
+        # 1. Check if DB is already seeded
+        if session.exec(select(Movie)).first():
+            logger.info("Database already seeded. Skipping.")
             return
 
-        logger.info("Seeding database with initial movies...")
+        logger.info(f"Seeding database from {CSV_FILE_PATH}...")
         
-        movies = [
-            Movie(title="Inception", year=2010, rating=8.8, genre="Sci-Fi", overview="A thief who steals corporate secrets through the use of dream-sharing technology."),
-            Movie(title="The Matrix", year=1999, rating=8.7, genre="Sci-Fi", overview="A computer hacker learns from mysterious rebels about the true nature of his reality."),
-            Movie(title="Interstellar", year=2014, rating=8.6, genre="Sci-Fi", overview="A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival."),
-            Movie(title="The Dark Knight", year=2008, rating=9.0, genre="Action", overview="When the menace known as the Joker wreaks havoc and chaos on the people of Gotham."),
-            Movie(title="Pulp Fiction", year=1994, rating=8.9, genre="Crime", overview="The lives of two mob hitmen, a boxer, a gangster and his wife, and a pair of diner bandits intertwine.")
-        ]
-        
-        for movie in movies:
-            session.add(movie)
-        
-        session.commit()
-        logger.info("Database seeded successfully!")
+        if not os.path.exists(CSV_FILE_PATH):
+            logger.error(f"CSV file not found at {CSV_FILE_PATH}")
+            return
+
+        count = 0
+        try:
+            with open(CSV_FILE_PATH, encoding="utf-8") as f:
+                reader = csv.DictReader(f)
+                
+                for row in reader:
+                    try:
+                        movie = Movie(
+                            title=row["title"],
+                            overview=row["overview"],
+                            year=parse_year(row["release_date"]),
+                            rating=float(row["vote_average"]),
+                            genre=parse_genre(row["genres"])
+                        )
+                        session.add(movie)
+                        count += 1
+                        
+                        # Commit in batches of 100 to be memory efficient
+                        if count % 100 == 0:
+                            session.commit()
+                            
+                    except Exception as e:
+                        logger.warning(f"Skipping row due to error: {e}")
+
+                # Final commit for remaining items
+                session.commit()
+                logger.info(f"Successfully seeded {count} movies from CSV!")
+                
+        except Exception as e:
+            logger.error(f"Failed to read CSV file: {e}")
 
 if __name__ == "__main__":
     create_movies()
