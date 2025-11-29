@@ -1,6 +1,11 @@
 from sqlmodel import SQLModel, Field
 from pydantic import field_validator
 
+def validate_rating(rate: float | None) -> float | None:
+    if rate is not None and (rate < 0 or rate > 10):
+        raise ValueError("Rating must be between 0 and 10")
+    return rate
+
 class MovieBase(SQLModel):
     title: str = Field(index=True)
     overview: str | None = None           
@@ -8,12 +13,10 @@ class MovieBase(SQLModel):
     rating: float | None = Field(default=None)
     genre: str | None = None
 
-    @field_validator("rating")
+    @field_validator("rating")  
     @classmethod
-    def validate_rating(cls, rate: float | None) -> float | None:
-        if rate is not None and (rate < 0 or rate > 10):
-            raise ValueError("Rating must be between 0 and 10")
-        return rate
+    def check_rating(cls, rate):
+        return validate_rating(rate)
 
 class MovieCreate(MovieBase):
     pass
@@ -27,7 +30,5 @@ class MovieUpdate(MovieBase):
     
     @field_validator("rating")
     @classmethod
-    def validate_rating(cls, rate: float | None) -> float | None:
-        if rate is not None and (rate < 0 or rate > 10):
-            raise ValueError("Rating must be between 0 and 10")
-        return rate
+    def check_rating(cls, rate):
+        return validate_rating(rate)
