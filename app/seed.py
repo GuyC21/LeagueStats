@@ -1,70 +1,95 @@
 import csv
 import json
-import typer
-from sqlmodel import Session, select
-from app.database import engine, create_db_and_tables
-from app.models import Movie
+import logging
 import os
+from sqlmodel import Session, select
+from app.db.session import engine, create_db_and_tables
+from app.models import Movie
 
-def main():
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+
+CSV_FILE_PATH = os.path.join(os.path.dirname(__file__), "../data/tmdb_5000_movies.csv")
+
+def parse_genre(json_str: str) -> str:
+    try:
+        genres = json.loads(json_str)
+        if isinstance(genres, list) and len(genres) > 0:
+            return genres[0].get("name", "Unknown")
+    except json.JSONDecodeError:
+        pass
+    return "Unknown"
+
+def parse_year(date_str: str) -> int | None:
+    if not date_str:
+        return None
+    try:
+        return int(date_str.split("-")[0])
+    except (ValueError, IndexError):
+        return None
+
+def create_movies():
     create_db_and_tables()
     
-    BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    file_path = os.path.join(BASE_DIR, "data", "tmdb_5000_movies.csv")
-    print(f"Seeding data from {file_path}...")
-    
-    movies_to_add = []
-    
     with Session(engine) as session:
-        existing_ids = set(session.exec(select(Movie.id)).all())
-        print(f"Found {len(existing_ids)} existing movies in DB.")
-
-        with open(file_path, mode='r', encoding='utf-8') as f:
-            reader = csv.DictReader(f)
-            
-            for row in reader:
-                try:
-                    movie_id = int(row["id"]) if row["id"] else None
-                except ValueError:
-                    continue
-                
-                if movie_id in existing_ids:
-                    continue  
-
-                
-                release_date = row.get("release_date", "")
-                year = None
-                if release_date and len(release_date) >= 4:
-                    try:
-                        year = int(release_date[:4])
-                    except ValueError:
-                        pass
-
-                genre_json = row.get("genres", "[]")
-                primary_genre = None
-                try:
-                    genres = json.loads(genre_json)
-                    if genres and isinstance(genres, list) and len(genres) > 0:
-                        primary_genre = genres[0].get("name")
-                except json.JSONDecodeError:
-                    pass
-
-                movie = Movie(
-                    id=movie_id,
-                    title=row["title"],
-                    overview=row["overview"],
-                    rating=float(row["vote_average"]) if row["vote_average"] else 0.0,
-                    year=year,
-                    genre=primary_genre
-                )
-                movies_to_add.append(movie)
+        logger.info(f"Checking for new movies from {CSV_FILE_PATH}...")
         
-        if movies_to_add:
-            session.add_all(movies_to_add)
-            session.commit()
-            print(f"Successfully added {len(movies_to_add)} new movies!")
-        else:
-            print("No new movies to add. Database is up to date.")
+        if not os.path.exists(CSV_FILE_PATH):
+            logger.error(f"CSV file not found at {CSV_FILE_PATH}")
+            return
+
+        # 1. OPTIMIZATION: Load all existing (title, year) pairs into memory
+        # This prevents us from doing 5000 database queries (one per row)
+        existing_movies = session.exec(select(Movie.title, Movie.year)).all()
+        # Create a set for O(1) fast lookup: {("Avatar", 2009), ("Titanic", 1997)}
+        existing_set = {(title, year) for title, year in existing_movies}
+        
+        logger.info(f"Found {len(existing_set)} existing movies in database.")
+
+        count_added = 0
+        try:
+            with open(CSV_FILE_PATH, encoding="utf-8") as f:
+                reader = csv.DictReader(f)
+                
+                for row in reader:
+                    title = row["title"]
+                    year = parse_year(row["release_date"])
+                    
+                    # 2. THE CHECK: Only add if this specific combo doesn't exist
+                    if (title, year) in existing_set:
+                        continue
+                    
+                    try:
+                        movie = Movie(
+                            title=title,
+                            overview=row["overview"],
+                            year=year,
+                            rating=float(row["vote_average"]),
+                            genre=parse_genre(row["genres"])
+                        )
+                        session.add(movie)
+                        
+                        # Add to set so we don't add duplicates from the CSV itself
+                        existing_set.add((title, year)) 
+                        count_added += 1
+                        
+                        # Commit every 1000 items to save memory
+                        if count_added % 1000 == 0:
+                            session.commit()
+                            logger.info(f"Processed {count_added} new movies...")
+                            
+                    except Exception as e:
+                        logger.warning(f"Skipping row due to error: {e}")
+
+                session.commit()
+                
+                if count_added == 0:
+                    logger.info("No new movies found. Database is up to date.")
+                else:
+                    logger.info(f"Successfully added {count_added} new movies!")
+                
+        except Exception as e:
+            logger.error(f"Failed to read CSV file: {e}")
 
 if __name__ == "__main__":
-    typer.run(main)
+    create_movies()
