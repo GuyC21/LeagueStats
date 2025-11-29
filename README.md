@@ -7,16 +7,15 @@ Designed to demonstrate advanced software architecture patterns, including Servi
 
 - **RESTful API**: Fully compliant REST endpoints for CRUD operations on movies.
 - **Modular Architecture**: Separation of concerns using Routers, Controllers (CRUD), Schemas (Pydantic), and Models (SQLModel).
-- **Database**: SQLite for development, ready for PostgreSQL scaling.
+- **Database**: SQLite for development.
 - **Validation**: Robust data validation using Pydantic V2.
 - **Containerization**: Production-ready Docker support.
-- **Testing**: Comprehensive test suite covering happy paths, edge cases, and pagination.
-
+- **Testing**: Comprehensive test suite covering happy paths and edge cases.
 ## 🛠️ Tech Stack
 
 - **Language**: Python 3.13+
 - **Framework**: FastAPI
-- **ORM**: SQLModel (SQLAlchemy + Pydantic)
+- **ORM**: SQLAlchemy + Pydantic
 - **Settings Management**: Pydantic Settings
 - **Testing**: Pytest
 - **Package Manager**: uv (optional) / pip
