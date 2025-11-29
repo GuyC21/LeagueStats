@@ -7,11 +7,11 @@ def validate_rating(rate: float | None) -> float | None:
     return rate
 
 class MovieBase(SQLModel):
-    title: str = Field(index=True)
-    overview: str | None = None           
-    year: int | None = None               
+    title: str = Field(index=True, max_length=255)
+    overview: str | None = Field(default=None, max_length=1000)
+    year: int | None = Field(default=None, ge=1888, le=2100)               
     rating: float | None = Field(default=None)
-    genre: str | None = None
+    genre: str | None = Field(default=None, max_length=100)
 
     @field_validator("rating")  
     @classmethod
@@ -22,11 +22,11 @@ class MovieCreate(MovieBase):
     pass
 
 class MovieUpdate(MovieBase):
-    title: str | None = None
-    overview: str | None = None
-    year: int | None = None
+    title: str | None = Field(default=None, max_length=255)
+    ooverview: str | None = Field(default=None, max_length=1000)
+    year: int | None = Field(default=None, ge=1888, le=2100)
     rating: float | None = None
-    genre: str | None = None
+    genre: str | None = Field(default=None, max_length=100)
     
     @field_validator("rating")
     @classmethod

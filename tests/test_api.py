@@ -141,3 +141,27 @@ def test_read_movies_pagination(client: TestClient):
     data = response.json()
     assert len(data) == 1
     assert data[0]["title"] == "Movie 2"
+
+def test_read_movies_limit_exceeded(client: TestClient):
+    """Verify that asking for too many movies triggers a validation error"""
+    # Our API code (Query param) says le=100
+    response = client.get("/api/v1/movies/?limit=101")
+    assert response.status_code == 422 # Validation Error
+    
+def test_create_movie_title_too_long(client: TestClient):
+    """Verify that a massive title is rejected"""
+    # Create a title with 256 characters (limit is 255)
+    huge_title = "a" * 256
+    response = client.post(
+        "/api/v1/movies/",
+        json={"title": huge_title, "year": 2020}
+    )
+    assert response.status_code == 422 # Validation Error
+
+def test_create_movie_invalid_year(client: TestClient):
+    """Verify logical year constraints"""
+    response = client.post(
+        "/api/v1/movies/",
+        json={"title": "Future Movie", "year": 3000}
+    )
+    assert response.status_code == 422
