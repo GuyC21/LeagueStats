@@ -10,15 +10,15 @@ class MovieBase(SQLModel):
 
     @field_validator("rating")
     @classmethod
-    def validate_rating(cls, v: float | None) -> float | None:
-        if v is not None and (v < 0 or v > 10):
+    def validate_rating(cls, rate: float | None) -> float | None:
+        if rate is not None and (rate < 0 or rate > 10):
             raise ValueError("Rating must be between 0 and 10")
-        return v
+        return rate
 
 class MovieCreate(MovieBase):
     pass
 
-class MovieUpdate(SQLModel):
+class MovieUpdate(MovieBase):
     title: str | None = None
     overview: str | None = None
     year: int | None = None
@@ -27,7 +27,7 @@ class MovieUpdate(SQLModel):
     
     @field_validator("rating")
     @classmethod
-    def validate_rating(cls, v: float | None) -> float | None:
-        if v is not None and (v < 0 or v > 10):
+    def validate_rating(cls, rate: float | None) -> float | None:
+        if rate is not None and (rate < 0 or rate > 10):
             raise ValueError("Rating must be between 0 and 10")
-        return v
+        return rate
