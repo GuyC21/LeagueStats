@@ -104,8 +104,14 @@ uv pip install .
 
 **5. Seed Database**
 
+- **Windows**
 ```bash
 python -m app.seed
+```
+
+- **Linux**
+```bash
+uv run python -m app.seed
 ```
 
 **6. Run The Server**
