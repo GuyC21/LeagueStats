@@ -124,7 +124,7 @@ uvicorn app.main:app --reload
 ```bash
 .venv/bin/uvicorn app.main:app --reload
 ```
-open it on web at http://127.0.0.1:8000/docs
+open it on web at http://127.0.0.1:8000/docs (or another destination if it says so after running the above command)
 
 ## 🧪 Running Tests
 
