@@ -115,9 +115,13 @@ uv run python -m app.seed
 ```
 
 **6. Run The Server**
-
+-**Windows:**:
 ```bash
 uvicorn app.main:app --reload
+```
+-**Linux:**
+```bash
+.venv/bin/uvicorn app.main:app --reload
 ```
 
 ## 🧪 Running Tests
