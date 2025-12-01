@@ -11,6 +11,7 @@ Designed to demonstrate advanced software architecture patterns, including Servi
 - **Validation**: Robust data validation using Pydantic V2.
 - **Containerization**: Production-ready Docker support.
 - **Testing**: Comprehensive test suite covering happy paths and edge cases.
+
 ## 🛠️ Tech Stack
 
 - **Language**: Python 3.13+
@@ -60,36 +61,53 @@ _No local Python setup required._
 
 ### Option B: Run Locally (Development)
 
-**1. Create the Environment (using uv)**
-To strictly follow modern Python standards, create a virtual environment first:
+**1. Install uv**
+
+- **Linux / macOS (WSL included):**
+
+  ```bash
+  curl -LsSf https://astral.sh/uv/install.sh | sh
+  # Restart your terminal after this step to ensure 'uv' is recognized
+  ```
+
+- **Windows:**
+  ```powershell
+  pip install uv
+  ```
+
+**2. Create the Environment**
+This command automatically downloads Python 3.13 if it's missing on your system.
 
 ```bash
-# Install uv if needed
-pip install uv
+uv venv --python 3.13
+```
 
-# Create virtual environment
-uv venv
+**3. Activate the environment**
 
-# Activate it
-# On Windows:
-.venv\Scripts\activate
-# On Mac/Linux:
+- **Linux**:
+
+```bash
 source .venv/bin/activate
+```
 
-# Install dependencies
+- **Windows**
+  .venv\Scripts\activate
+
+**4. Install Dependencies**
+
+```bash
 uv pip install .
 ```
 
-2. Setup Database & Seed (Bonus) This project includes a bonus script to pre-populate your database with initial movie data.
+**5. Seed Database**
 
-```Bash
-# Run the seed script
+```bash
 python -m app.seed
 ```
 
-4. Run the server:
+**6. Run The Server**
 
-```Bash
+```bash
 uvicorn app.main:app --reload
 ```
 
@@ -115,6 +133,12 @@ Requires dependencies to be installed locally.
 
 ```Bash
 pytest
+```
+
+**Linux:**
+
+```bash
+pytest -v
 ```
 
 ### 📝 API Endpoints
