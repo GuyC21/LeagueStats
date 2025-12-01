@@ -91,7 +91,10 @@ source .venv/bin/activate
 ```
 
 - **Windows**
+
+```bash
   .venv\Scripts\activate
+```
 
 **4. Install Dependencies**
 
