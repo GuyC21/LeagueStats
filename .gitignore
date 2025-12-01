@@ -8,3 +8,4 @@ data/database.db
 build/
 dist/
 bdist.win-amd64
+.env
