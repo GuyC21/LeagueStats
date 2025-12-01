@@ -116,7 +116,7 @@ uv run python -m app.seed
 
 **6. Run The Server**
 
-- **Windows:**:
+- **Windows:**
 ```bash
 uvicorn app.main:app --reload
 ```
