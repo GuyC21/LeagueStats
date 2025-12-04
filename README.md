@@ -104,15 +104,27 @@ uv pip install .
 
 **5. Seed Database**
 
+- **Windows**
 ```bash
 python -m app.seed
 ```
 
+- **Linux**
+```bash
+uv run python -m app.seed
+```
+
 **6. Run The Server**
 
+- **Windows:**
 ```bash
 uvicorn app.main:app --reload
 ```
+- **Linux:**
+```bash
+.venv/bin/uvicorn app.main:app --reload
+```
+open it on web at http://127.0.0.1:8000/docs (or another destination if it says so after running the above command)
 
 ## 🧪 Running Tests
 
