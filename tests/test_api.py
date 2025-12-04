@@ -3,16 +3,15 @@ from fastapi.testclient import TestClient
 from sqlmodel import Session, SQLModel, create_engine
 from sqlmodel.pool import StaticPool
 from app.main import app
-from app.db.session import get_session 
+from app.db.session import get_session
 from app.models import Movie
 
-sqlite_url = "sqlite://" 
+sqlite_url = "sqlite://"
 
 engine = create_engine(
-    sqlite_url, 
-    connect_args={"check_same_thread": False}, 
-    poolclass=StaticPool
+    sqlite_url, connect_args={"check_same_thread": False}, poolclass=StaticPool
 )
+
 
 @pytest.fixture(name="session")
 def session_fixture():
@@ -22,6 +21,7 @@ def session_fixture():
         yield session
     # Clean up after test
     SQLModel.metadata.drop_all(engine)
+
 
 @pytest.fixture(name="client")
 def client_fixture(session: Session):
@@ -34,22 +34,19 @@ def client_fixture(session: Session):
     yield client
     app.dependency_overrides.clear()
 
+
 def test_create_movie(client: TestClient):
     response = client.post(
-        "/api/v1/movies/",  
-        json={
-            "title": "Inception",
-            "year": 2010,
-            "rating": 8.8,
-            "genre": "Sci-Fi"
-        }
+        "/api/v1/movies/",
+        json={"title": "Inception", "year": 2010, "rating": 8.8, "genre": "Sci-Fi"},
     )
     data = response.json()
 
     assert response.status_code == 201
     assert data["title"] == "Inception"
-    assert data["id"] is not None 
+    assert data["id"] is not None
     assert data["genre"] == "Sci-Fi"
+
 
 def test_read_movies(client: TestClient):
     # Create dummy data
@@ -64,6 +61,7 @@ def test_read_movies(client: TestClient):
     assert data[0]["title"] == "Movie A"
     assert data[1]["title"] == "Movie B"
 
+
 def test_read_movie_by_id(client: TestClient):
     create_res = client.post("/api/v1/movies/", json={"title": "Finding Nemo"})
     movie_id = create_res.json()["id"]
@@ -75,8 +73,11 @@ def test_read_movie_by_id(client: TestClient):
     assert data["title"] == "Finding Nemo"
     assert data["id"] == movie_id
 
+
 def test_update_movie(client: TestClient):
-    create_res = client.post("/api/v1/movies/", json={"title": "Old Title", "rating": 5.0})
+    create_res = client.post(
+        "/api/v1/movies/", json={"title": "Old Title", "rating": 5.0}
+    )
     movie_id = create_res.json()["id"]
 
     response = client.put(f"/api/v1/movies/{movie_id}", json={"title": "New Title"})
@@ -84,7 +85,8 @@ def test_update_movie(client: TestClient):
 
     assert response.status_code == 200
     assert data["title"] == "New Title"
-    assert data["rating"] == 5.0 
+    assert data["rating"] == 5.0
+
 
 def test_delete_movie(client: TestClient):
     create_res = client.post("/api/v1/movies/", json={"title": "To Delete"})
@@ -97,32 +99,34 @@ def test_delete_movie(client: TestClient):
     get_res = client.get(f"/api/v1/movies/{movie_id}")
     assert get_res.status_code == 404
 
+
 def test_read_movie_not_found(client: TestClient):
     # Try to get an ID that doesn't exist (e.g., 999)
     response = client.get("/api/v1/movies/999")
     assert response.status_code == 404
     assert response.json() == {"detail": "Movie not found"}
 
+
 def test_update_movie_not_found(client: TestClient):
     # Try to update a non-existent movie
-    response = client.put(
-        "/api/v1/movies/999", 
-        json={"title": "Ghost Movie"}
-    )
+    response = client.put("/api/v1/movies/999", json={"title": "Ghost Movie"})
     assert response.status_code == 404
+
 
 def test_delete_movie_not_found(client: TestClient):
     # Try to delete a non-existent movie
     response = client.delete("/api/v1/movies/999")
     assert response.status_code == 404
 
+
 def test_create_movie_invalid_rating(client: TestClient):
     # Your schema says rating must be between 0 and 10
     response = client.post(
         "/api/v1/movies/",
-        json={"title": "Bad Rating", "rating": 15.0} # 15 is too high
+        json={"title": "Bad Rating", "rating": 15.0},  # 15 is too high
     )
-    assert response.status_code == 422 # Unprocessable Entity (Validation Error)
+    assert response.status_code == 422  # Unprocessable Entity (Validation Error)
+
 
 def test_read_movies_pagination(client: TestClient):
     # Create 3 movies
@@ -142,26 +146,25 @@ def test_read_movies_pagination(client: TestClient):
     assert len(data) == 1
     assert data[0]["title"] == "Movie 2"
 
+
 def test_read_movies_limit_exceeded(client: TestClient):
     """Verify that asking for too many movies triggers a validation error"""
     # Our API code (Query param) says le=100
     response = client.get("/api/v1/movies/?limit=101")
-    assert response.status_code == 422 # Validation Error
-    
+    assert response.status_code == 422  # Validation Error
+
+
 def test_create_movie_title_too_long(client: TestClient):
     """Verify that a massive title is rejected"""
     # Create a title with 256 characters (limit is 255)
     huge_title = "a" * 256
-    response = client.post(
-        "/api/v1/movies/",
-        json={"title": huge_title, "year": 2020}
-    )
-    assert response.status_code == 422 # Validation Error
+    response = client.post("/api/v1/movies/", json={"title": huge_title, "year": 2020})
+    assert response.status_code == 422  # Validation Error
+
 
 def test_create_movie_invalid_year(client: TestClient):
     """Verify logical year constraints"""
     response = client.post(
-        "/api/v1/movies/",
-        json={"title": "Future Movie", "year": 3000}
+        "/api/v1/movies/", json={"title": "Future Movie", "year": 3000}
     )
     assert response.status_code == 422
