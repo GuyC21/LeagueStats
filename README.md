@@ -1,4 +1,4 @@
-# CinemaPlanet API 🎬
+# LeageStats API 🎬
 
 A League of Legends champion statistics API built with **FastAPI**, **SQLModel**, and **Docker**.
 Designed to demonstrate advanced software architecture patterns, including Service-Oriented Architecture (SOA), dependency injection, and containerization.
@@ -56,7 +56,7 @@ _No local Python setup required._
 2.  **Access API**: [http://localhost:8000/docs]
 3.  **Run Tests inside Docker**:
     ```bash
-    docker run --rm cinemaplanet:v1 pytest
+    docker run --rm leaguestats:v1 pytest
     ```
 
 ### Option B: Run Locally (Development)
@@ -171,3 +171,5 @@ pytest -v
 | **POST**   | /api/v1/movies/     | Create a new movie              |
 | **PUT**    | /api/v1/movies/{id} | Update an existing movie        |
 | **DELETE** | /api/v1/movies/{id} | Permanently delete a movie      |
+
+LeagueStats is not endorsed by Riot Games and does not reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot Games, Inc
