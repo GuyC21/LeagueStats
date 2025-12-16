@@ -1,6 +1,6 @@
 # CinemaPlanet API 🎬
 
-A professional-grade Movie Management API built with **FastAPI**, **SQLModel**, and **Docker**.
+A League of Legends champion statistics API built with **FastAPI**, **SQLModel**, and **Docker**.
 Designed to demonstrate advanced software architecture patterns, including Service-Oriented Architecture (SOA), dependency injection, and containerization.
 
 ## 🚀 Features
@@ -50,8 +50,8 @@ _No local Python setup required._
 
 1.  **Build & Run** (Auto-seeds the database)
     ```bash
-    docker build -t cinemaplanet:v1 .
-    docker run -d -p 8000:8000 --name cinema-container cinemaplanet:v1
+    docker build -t leaguestats:v1 .
+    docker run -d -p 8000:8000 --name leaguestats-container leaguestats:v1
     ```
 2.  **Access API**: [http://localhost:8000/docs]
 3.  **Run Tests inside Docker**:
@@ -105,11 +105,13 @@ uv pip install .
 **5. Seed Database**
 
 - **Windows**
+
 ```bash
 python -m app.seed
 ```
 
 - **Linux**
+
 ```bash
 uv run python -m app.seed
 ```
@@ -117,13 +119,17 @@ uv run python -m app.seed
 **6. Run The Server**
 
 - **Windows:**
+
 ```bash
 uvicorn app.main:app --reload
 ```
+
 - **Linux:**
+
 ```bash
 .venv/bin/uvicorn app.main:app --reload
 ```
+
 open it on web at http://127.0.0.1:8000/docs (or another destination if it says so after running the above command)
 
 ## 🧪 Running Tests
@@ -136,10 +142,10 @@ This requires no local setup (no python or pip install needed).
 
 ```bash
 # Run tests inside the container and show results
-docker run --rm cinemaplanet:v1 pytest
+docker run --rm leaguestats:v1 pytest
 
 # Run with verbose output to see each test case
-docker run --rm cinemaplanet:v1 pytest -v
+docker run --rm leaguestats:v1 pytest -v
 ```
 
 ### Option B: Run Locally

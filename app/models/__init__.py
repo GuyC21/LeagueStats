@@ -1,1 +1,1 @@
-from .movie import Movie
+from .champion import Champion, ChampionCreate, ChampionUpdate, ChampionRead
