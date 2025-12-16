@@ -1,10 +1,11 @@
 from fastapi import APIRouter, HTTPException, Depends, Query
-from sqlmodel import Session
+from sqlmodel import Session, delete
 from app.db.session import get_session
 # Import the crud module (renamed from movie.py to champion.py)
 from app.crud import champion as crud_champion
 from app.models.champion import Champion
 from app.models.champion import Champion, ChampionCreate, ChampionUpdate, ChampionRead
+from app.seed import seed_db
 
 router = APIRouter()
 
@@ -12,13 +13,29 @@ router = APIRouter()
 def create_champion(champion: ChampionCreate, session: Session = Depends(get_session)):
     return crud_champion.create_champion(session=session, champion=champion)
 
+@router.post("/reset", status_code=200)
+def reset_database(session: Session = Depends(get_session)):
+    """
+    Resets the database to the initial state from the CSV.
+    1. Deletes all current champions.
+    2. Re-runs the seed function.
+    """
+    statement = delete(Champion)
+    session.exec(statement)
+    session.commit()
+    
+    seed_db()
+    
+    return {"message": "Database successfully reset to initial CSV state."}
+
 @router.get("/", response_model=list[ChampionRead])
 def read_champions(
     session: Session = Depends(get_session),
     offset: int = 0,
-    limit: int = Query(default=10, le=100),
+    limit: int = Query(default=100),
+    role: str | None = Query(default=None, description="Filter by lane (TOP, JUNGLE, MID, ADC, SUPPORT)")
 ):
-    return crud_champion.get_champions(session=session, offset=offset, limit=limit)
+    return crud_champion.get_champions(session=session, offset=offset, limit=limit, role=role)
 
 @router.get("/{champion_id}", response_model=ChampionRead)
 def read_champion(champion_id: int, session: Session = Depends(get_session)):

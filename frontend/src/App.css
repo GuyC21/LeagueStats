@@ -1,0 +1,234 @@
+#root {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: left; /* Vite sets this to center by default */
+}
+
+:root {
+  --bg-dark: #111111;
+  --bg-panel: #1c1c1f;
+  --text-main: #ffffff;
+  --text-muted: #9e9eb1;
+  --accent: #5383e8; /* U.GG Blue */
+  --border: #2c2c2f;
+  --win-high: #4ade80;
+  --win-low: #f87171;
+  --tier-s: #eab308;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: "Roboto", sans-serif;
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  overflow-x: hidden;
+}
+
+/* Navbar */
+.navbar {
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border);
+  padding: 15px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.navbar h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: var(--accent);
+  cursor: pointer;
+}
+.search-bar {
+  background: #000;
+  border: 1px solid var(--border);
+  color: white;
+  padding: 10px 15px;
+  border-radius: 4px;
+  width: 300px;
+}
+
+/* Home Page */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+.filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.role-btn {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 4px;
+  font-weight: bold;
+}
+.role-btn.active {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+/* Table */
+.stats-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bg-panel);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.stats-table th {
+  background: #252528;
+  text-align: left;
+  padding: 15px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+.stats-table td {
+  padding: 12px 15px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.stats-table tr:hover {
+  background: #2c2c2f;
+  cursor: pointer;
+}
+.champ-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: bold;
+}
+.table-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+.tier-badge {
+  background: #31313c;
+  padding: 4px 8px;
+  border-radius: 4px;
+  color: var(--tier-s);
+  font-weight: bold;
+  font-size: 0.8rem;
+}
+
+/* Detail Page */
+.hero {
+  position: relative;
+  height: 400px;
+  overflow: hidden;
+}
+.hero-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.5;
+  mask-image: linear-gradient(to bottom, black, transparent);
+}
+.hero-content {
+  position: absolute;
+  bottom: 40px;
+  left: 40px;
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+}
+.hero-avatar {
+  width: 120px;
+  height: 120px;
+  border: 4px solid var(--bg-dark);
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+.champ-title h1 {
+  font-size: 3rem;
+  margin: 0;
+  text-shadow: 2px 2px 4px black;
+}
+.champ-title span {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  background: rgba(0, 0, 0, 0.6);
+  padding: 5px 10px;
+  border-radius: 4px;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 30px;
+  margin-top: -50px;
+  position: relative;
+  z-index: 2;
+}
+.card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+}
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border);
+}
+.stat-row:last-child {
+  border-bottom: none;
+}
+.stat-label {
+  color: var(--text-muted);
+}
+.stat-val {
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+/* Skins Gallery */
+.skins-scroll {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  padding-bottom: 20px;
+  margin-top: 20px;
+}
+.skin-card {
+  min-width: 200px;
+  cursor: pointer;
+}
+.skin-img {
+  width: 100%;
+  border-radius: 8px;
+  transition: transform 0.2s;
+}
+.skin-card:hover .skin-img {
+  transform: scale(1.05);
+}
+.skin-name {
+  text-align: center;
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* Utilities */
+.text-green {
+  color: var(--win-high);
+}
+.text-red {
+  color: var(--win-low);
+}

@@ -5,8 +5,12 @@ from app.models.champion import ChampionCreate, ChampionUpdate
 def get_champion(session: Session, champion_id: int) -> Champion | None:
     return session.get(Champion, champion_id)
 
-def get_champions(session: Session, offset: int = 0, limit: int = 10) -> list[Champion]:
-    statement = select(Champion).offset(offset).limit(limit)
+def get_champions(session: Session, offset: int = 0, limit: int = 100, role: str | None = None) -> list[Champion]:
+    statement = select(Champion)
+    if role:
+        statement = statement.where(Champion.role == role)
+    
+    statement = statement.offset(offset).limit(limit)
     return session.exec(statement).all()
 
 def create_champion(session: Session, champion: ChampionCreate) -> Champion:
