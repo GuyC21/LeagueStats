@@ -43,27 +43,82 @@ const RoleFilter = ({ current, onSelect }) => (
 
 // --- PAGES ---
 
+const TIER_WEIGHTS = {
+  God: 6,
+  S: 5,
+  A: 4,
+  B: 3,
+  C: 2,
+  D: 1,
+  Unknown: 0,
+};
+
 function HomePage({ searchTerm }) {
   const [champions, setChampions] = useState([]);
   const [role, setRole] = useState("ALL");
+
+  // 2. Sorting State: Default to sorting by Tier (Best to Worst)
+  const [sortConfig, setSortConfig] = useState({
+    key: "tier",
+    direction: "desc",
+  });
+
   const navigate = useNavigate();
 
+  // 3. Fetch Data
   useEffect(() => {
     const fetchChamps = async () => {
-      // Use Backend Filtering if specific role selected
-      const params = { limit: 200 };
+      // Fetch 1000 items so we have the full list for client-side sorting
+      const params = { limit: 1000 };
       if (role !== "ALL") params.role = role;
 
-      const res = await axios.get(API_URL, { params });
-      setChampions(res.data);
+      try {
+        const res = await axios.get(API_URL, { params });
+        setChampions(res.data);
+      } catch (err) {
+        console.error("Error fetching champions:", err);
+      }
     };
     fetchChamps();
   }, [role]);
 
-  // Client-side search filtering
-  const filtered = champions.filter((c) =>
-    c.name.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  // 4. Handle Column Click
+  const requestSort = (key) => {
+    let direction = "desc";
+    // If clicking the same column twice, flip the direction
+    if (sortConfig.key === key && sortConfig.direction === "desc") {
+      direction = "asc";
+    }
+    setSortConfig({ key, direction });
+  };
+
+  // 5. Helper for Arrow Icon
+  const getSortIcon = (name) => {
+    if (sortConfig.key !== name) return null;
+    return sortConfig.direction === "asc" ? " ▲" : " ▼";
+  };
+
+  // 6. The Logic: Filter -> Sort
+  const processedData = [...champions]
+    // Step A: Filter by Search Term
+    .filter((c) => c.name.toLowerCase().includes(searchTerm.toLowerCase()))
+    // Step B: Sort by Config
+    .sort((a, b) => {
+      if (!sortConfig.key) return 0;
+
+      let valA = a[sortConfig.key];
+      let valB = b[sortConfig.key];
+
+      // Special handling for Tiers (God > S > A...)
+      if (sortConfig.key === "tier") {
+        valA = TIER_WEIGHTS[valA] || 0;
+        valB = TIER_WEIGHTS[valB] || 0;
+      }
+
+      if (valA < valB) return sortConfig.direction === "asc" ? -1 : 1;
+      if (valA > valB) return sortConfig.direction === "asc" ? 1 : -1;
+      return 0;
+    });
 
   return (
     <div className="container">
@@ -73,16 +128,27 @@ function HomePage({ searchTerm }) {
         <thead>
           <tr>
             <th>Rank</th>
-            <th>Champion</th>
-            <th>Tier</th>
-            <th>Win Rate</th>
-            <th>Pick Rate</th>
-            <th>Ban Rate</th>
-            <th>KDA</th>
+            {/* Clickable Headers */}
+            <th onClick={() => requestSort("name")}>
+              Champion {getSortIcon("name")}
+            </th>
+            <th onClick={() => requestSort("tier")}>
+              Tier {getSortIcon("tier")}
+            </th>
+            <th onClick={() => requestSort("win_rate")}>
+              Win Rate {getSortIcon("win_rate")}
+            </th>
+            <th onClick={() => requestSort("pick_rate")}>
+              Pick Rate {getSortIcon("pick_rate")}
+            </th>
+            <th onClick={() => requestSort("ban_rate")}>
+              Ban Rate {getSortIcon("ban_rate")}
+            </th>
+            <th onClick={() => requestSort("kda")}>KDA {getSortIcon("kda")}</th>
           </tr>
         </thead>
         <tbody>
-          {filtered.map((champ, idx) => (
+          {processedData.map((champ, idx) => (
             <tr
               key={champ.id}
               onClick={() => navigate(`/champion/${champ.id}`)}

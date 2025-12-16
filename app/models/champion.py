@@ -2,6 +2,7 @@ from sqlmodel import SQLModel, Field
 from pydantic import computed_field, field_validator
 
 class ChampionBase(SQLModel):
+    # Duplicates allowed (for different roles like Yasuo Mid vs Top)
     name: str = Field(index=True, max_length=100) 
     
     champion_class: str = Field(max_length=50)
@@ -17,7 +18,28 @@ class ChampionBase(SQLModel):
 
     @computed_field
     def image_url(self) -> str:
-        clean_name = self.name.replace(" ", "").replace("'", "").replace(".", "")
+        # 1. Handle Riot's weird naming exceptions
+        exceptions = {
+            "Kha'Zix": "Khazix",      # Case sensitivity: KhaZix -> Khazix
+            "Cho'Gath": "Chogath",    # ChoGath -> Chogath
+            "Vel'Koz": "Velkoz",
+            "Kai'Sa": "Kaisa",
+            "Bel'Veth": "Belveth",
+            "Kog'Maw": "KogMaw",
+            "Rek'Sai": "RekSai",
+            "Wukong": "MonkeyKing",   # The biggest exception!
+            "Renata Glasc": "Renata",
+            "Nunu & Willump": "Nunu",
+            "LeBlanc": "Leblanc",
+        }
+        
+        if self.name in exceptions:
+            clean_name = exceptions[self.name]
+        else:
+            # 2. Standard Logic for 95% of champions (Remove special chars)
+            # "Dr. Mundo" -> "DrMundo", "Lee Sin" -> "LeeSin"
+            clean_name = self.name.replace(" ", "").replace("'", "").replace(".", "")
+
         return f"https://ddragon.leagueoflegends.com/cdn/img/champion/splash/{clean_name}_0.jpg"
 
     @field_validator("win_rate", "role_rate", "pick_rate", "ban_rate")
@@ -34,6 +56,7 @@ class ChampionCreate(ChampionBase):
     pass
 
 class ChampionUpdate(SQLModel):
+    # Completely optional fields for updates
     name: str | None = Field(default=None, max_length=100)
     champion_class: str | None = Field(default=None, max_length=50)
     role: str | None = Field(default=None, max_length=20)
@@ -46,7 +69,6 @@ class ChampionUpdate(SQLModel):
     ban_rate: float | None = None
     kda: float | None = None
 
-    # We re-add the validator here manually to ensure it works
     @field_validator("win_rate", "role_rate", "pick_rate", "ban_rate")
     @classmethod
     def check_percentages(cls, value):

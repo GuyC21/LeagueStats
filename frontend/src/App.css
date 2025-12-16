@@ -232,3 +232,20 @@ body {
 .text-red {
   color: var(--win-low);
 }
+
+.stats-table th {
+  cursor: pointer;
+  user-select: none; /* Prevents text selection when double clicking */
+  transition: background 0.2s;
+}
+
+.stats-table th:hover {
+  background: #333;
+  color: white;
+}
+
+.sort-icon {
+  margin-left: 5px;
+  font-size: 0.8em;
+  color: var(--accent);
+}
