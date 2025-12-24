@@ -9,6 +9,12 @@ import {
 } from "react-router-dom";
 import axios from "axios";
 import "./App.css";
+import {
+  getAllChampions,
+  getChampionById,
+  resetDatabase,
+} from "./api/champions";
+import { getChampionSkins, getRiotName } from "./api/riot";
 
 const API_URL = "http://127.0.0.1:8000/api/v1/champions/";
 
@@ -67,19 +73,11 @@ function HomePage({ searchTerm }) {
 
   // 3. Fetch Data
   useEffect(() => {
-    const fetchChamps = async () => {
-      // Fetch 1000 items so we have the full list for client-side sorting
-      const params = { limit: 1000 };
-      if (role !== "ALL") params.role = role;
-
-      try {
-        const res = await axios.get(API_URL, { params });
-        setChampions(res.data);
-      } catch (err) {
-        console.error("Error fetching champions:", err);
-      }
+    const loadData = async () => {
+      const data = await getAllChampions(role);
+      setChampions(data);
     };
-    fetchChamps();
+    loadData();
   }, [role]);
 
   // 4. Handle Column Click
@@ -189,21 +187,12 @@ function ChampionDetail() {
   useEffect(() => {
     const loadData = async () => {
       // 1. Fetch our DB stats
-      const res = await axios.get(`${API_URL}${id}`);
-      setChamp(res.data);
+      const championData = await getChampionById(id);
+      setChamp(championData);
 
       // 2. Fetch Skins from Riot DataDragon (Frontend Side)
-      try {
-        // Clean name for URL (e.g. "Lee Sin" -> "LeeSin")
-        const cleanName = res.data.name.replace(/[' .]/g, "");
-        const ddragonRes = await axios.get(
-          `https://ddragon.leagueoflegends.com/cdn/14.1.1/data/en_US/champion/${cleanName}.json`
-        );
-        const skinData = ddragonRes.data.data[cleanName].skins;
-        setSkins(skinData);
-      } catch (e) {
-        console.warn("Could not load skins", e);
-      }
+      const skinData = await getChampionSkins(championData.name);
+      setSkins(skinData);
     };
     loadData();
   }, [id]);
@@ -215,9 +204,8 @@ function ChampionDetail() {
       {/* Hero Header */}
       <div className="hero">
         <img
-          src={`https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${champ.name.replace(
-            /[' .]/g,
-            ""
+          src={`https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${getRiotName(
+            champ.name
           )}_0.jpg`}
           className="hero-bg"
           alt="bg"
@@ -297,9 +285,8 @@ function ChampionDetail() {
           {skins.map((skin) => (
             <div key={skin.id} className="skin-card">
               <img
-                src={`https://ddragon.leagueoflegends.com/cdn/img/champion/loading/${champ.name.replace(
-                  /[' .]/g,
-                  ""
+                src={`https://ddragon.leagueoflegends.com/cdn/img/champion/loading/${getRiotName(
+                  champ.name
                 )}_${skin.num}.jpg`}
                 className="skin-img"
                 alt={skin.name}
