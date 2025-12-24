@@ -14,7 +14,7 @@ import {
   getChampionById,
   resetDatabase,
 } from "./api/champions";
-import { getChampionSkins } from "./api/riot";
+import { getChampionSkins, getRiotName } from "./api/riot";
 
 const API_URL = "http://127.0.0.1:8000/api/v1/champions/";
 
@@ -204,9 +204,8 @@ function ChampionDetail() {
       {/* Hero Header */}
       <div className="hero">
         <img
-          src={`https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${champ.name.replace(
-            /[' .]/g,
-            ""
+          src={`https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${getRiotName(
+            champ.name
           )}_0.jpg`}
           className="hero-bg"
           alt="bg"
@@ -286,9 +285,8 @@ function ChampionDetail() {
           {skins.map((skin) => (
             <div key={skin.id} className="skin-card">
               <img
-                src={`https://ddragon.leagueoflegends.com/cdn/img/champion/loading/${champ.name.replace(
-                  /[' .]/g,
-                  ""
+                src={`https://ddragon.leagueoflegends.com/cdn/img/champion/loading/${getRiotName(
+                  champ.name
                 )}_${skin.num}.jpg`}
                 className="skin-img"
                 alt={skin.name}

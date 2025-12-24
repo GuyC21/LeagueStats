@@ -12,8 +12,26 @@ async function getLatestVersion() {
   }
 }
 
+export function getRiotName(name) {
+  if (!name) return "";
+
+  const exceptions = {
+    Wukong: "MonkeyKing",
+    "Renata Glasc": "Renata",
+    LeBlanc: "Leblanc",
+    "Kha'Zix": "Khazix",
+    "Vel'Koz": "Velkoz",
+    "Cho'Gath": "Chogath",
+    "Bel'Veth": "Belveth",
+  };
+
+  if (exceptions[name]) return exceptions[name];
+
+  return name.replace(/[' .]/g, "");
+}
+
 export async function getChampionSkins(name) {
-  const cleanName = name.replace(/[' .]/g, "");
+  const cleanName = getRiotName(name);
   const version = await getLatestVersion();
 
   try {
