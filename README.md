@@ -1,175 +1,116 @@
-# LeageStats API 🎬
+# LeagueStats
 
-A League of Legends champion statistics API built with **FastAPI**, **SQLModel**, and **Docker**.
+A League of Legends champion statistics application built with **FastAPI**, **SQLModel**, and **Docker**, featuring a **React** (Vite) frontend.
+
 Designed to demonstrate advanced software architecture patterns, including Service-Oriented Architecture (SOA), dependency injection, and containerization.
 
 ## 🚀 Features
 
-- **RESTful API**: Fully compliant REST endpoints for CRUD operations on movies (built with **FastAPI**).
-- **Modular Architecture**: Separation of concerns using Routers, Controllers (CRUD), Schemas (Pydantic), and Models (SQLModel).
-- **Database**: SQLite for development.
-- **Validation**: Robust data validation using Pydantic V2.
-- **Containerization**: Production-ready Docker support.
-- **Testing**: Comprehensive test suite covering happy paths and edge cases.
+- **RESTful API**: Fully compliant REST endpoints for CRUD operations on League of Legends champions.
+- **Modern Frontend**: React-based UI for visualizing champion statistics.
+- **Modular Architecture**: Separation of concerns using Routers, Controllers, Schemas (Pydantic), and Models (SQLModel).
+- **Database**: SQLite for development (seeded from CSV data).
+- **Containerization**: Production-ready Docker support with Docker Compose.
+- **Testing**: Comprehensive test suite.
 
 ## 🛠️ Tech Stack
 
+**Backend**
 - **Language**: Python 3.13+
 - **Framework**: FastAPI
-- **ORM**: SQLAlchemy + Pydantic
-- **Settings Management**: Pydantic Settings
+- **ORM**: SQLModel (SQLAlchemy + Pydantic)
 - **Testing**: Pytest
-- **Package Manager**: uv (optional) / pip
+
+**Frontend**
+- **Framework**: React + Vite
+- **Language**: JavaScript
+
+**DevOps**
+- **Containerization**: Docker & Docker Compose
+- **Package Manager**: uv / pip / npm
 
 ## 📂 Project Structure
 
 ```text
-cinemaplanet/
-├── app/
-│   ├── api/            # API Route Handlers (Interface Layer)
-│   ├── core/           # Configuration & Security (Environment vars)
-│   ├── crud/           # Database Logic (Business Logic Layer)
-│   ├── db/             # Database Connection & Session management
-│   ├── models/         # Database Table Definitions
-│   ├── schemas/        # Pydantic Data Transfer Objects (DTOs)
-│   ├── main.py         # Application Entrypoint
-│   └── seed.py         # Database Seeding Script
-├── data/               # SQLite database storage
-├── tests/              # Pytest Test Suite
-├── Dockerfile          # Container definition
-├── pyproject.toml      # Dependencies
-└── README.md           # Documentation
+LeagueStats/
+├── backend/
+│   ├── app/
+│   │   ├── api/            # API Route Handlers
+│   │   ├── core/           # Configuration
+│   │   ├── crud/           # Database Logic
+│   │   ├── db/             # Database Connection
+│   │   ├── models/         # Database Table Definitions
+│   │   ├── schemas/        # Pydantic DTOs
+│   │   ├── main.py         # App Entrypoint
+│   │   └── seed.py         # Database Seeding Script
+│   ├── data/               # Data storage
+│   ├── tests/              # Test Suite
+│   └── Dockerfile
+├── frontend/
+│   ├── src/                # React Source Code
+│   ├── public/             # Static Assets
+│   └── Dockerfile
+├── docker-compose.yml      # Orchestration
+└── README.md
 ```
 
-## ⚡ Getting Started
+## ⚡ Getting Started (Recommended)
 
-### Option A: Run with Docker (Recommended)
+The easiest way to run the application is using **Docker Compose**, which starts both the backend and frontend services.
 
-The easiest way to run the application is using Docker, which handles all dependencies and database seeding automatically.
-_No local Python setup required._
-
-1.  **Build & Run** (Auto-seeds the database)
-    ```bash
-    docker build -t leaguestats:v1 .
-    docker run -d -p 8000:8000 --name leaguestats-container leaguestats:v1
-    ```
-2.  **Access API**: [http://localhost:8000/docs]
-3.  **Run Tests inside Docker**:
-    ```bash
-    docker run --rm leaguestats:v1 pytest
-    ```
-
-### Option B: Run Locally (Development)
-
-**1. Install uv**
-
-- **Linux / macOS (WSL included):**
-
-  ```bash
-  curl -LsSf https://astral.sh/uv/install.sh | sh
-  # Restart your terminal after this step to ensure 'uv' is recognized
-  ```
-
-- **Windows:**
-  ```powershell
-  pip install uv
-  ```
-
-**2. Create the Environment**
-This command automatically downloads Python 3.13 if it's missing on your system.
-
+### 1. Build and Run
 ```bash
-uv venv --python 3.13
+docker compose up --build
 ```
 
-**3. Activate the environment**
+### 2. Access Services
+- **Frontend**: [http://localhost:5173](http://localhost:5173)
+- **Backend API Docs**: [http://localhost:8000/docs](http://localhost:8000/docs)
 
-- **Linux**:
+### Useful Commands
+- **Run in background**: `docker compose up -d`
+- **Stop services**: `docker compose down`
 
-```bash
-source .venv/bin/activate
-```
+---
 
-- **Windows**
+## 💻 Local Development
 
-```bash
-  .venv\Scripts\activate
-```
+If you prefer running services individually without Docker:
 
-**4. Install Dependencies**
+### Backend
+1. Navigate to `backend/`
+2. Install dependencies (using `uv` or `pip`):
+   ```bash
+   uv sync  # or pip install -r requirements.txt if available
+   ```
+3. Run the server:
+   ```bash
+   uv run uvicorn app.main:app --reload
+   ```
 
-```bash
-uv pip install .
-```
+### Frontend
+1. Navigate to `frontend/`
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Start dev server:
+   ```bash
+   npm run dev
+   ```
 
-**5. Seed Database**
+## 📝 API Endpoints
 
-- **Windows**
+Base URL: `/api/v1/champions`
 
-```bash
-python -m app.seed
-```
+| Method | Path | Description |
+| :--- | :--- | :--- |
+| **GET** | `/` | List all champions (supports `role` filter) |
+| **GET** | `/{id}` | Get details of a specific champion |
+| **POST** | `/` | Create a new champion stats entry |
+| **PUT** | `/{id}` | Update an existing champion |
+| **DELETE** | `/{id}` | Delete a champion |
+| **POST** | `/reset` | Reset database to initial CSV state |
 
-- **Linux**
-
-```bash
-uv run python -m app.seed
-```
-
-**6. Run The Server**
-
-- **Windows:**
-
-```bash
-uvicorn app.main:app --reload
-```
-
-- **Linux:**
-
-```bash
-.venv/bin/uvicorn app.main:app --reload
-```
-
-open it on web at http://127.0.0.1:8000/docs (or another destination if it says so after running the above command)
-
-## 🧪 Running Tests
-
-You can run the full test suite either locally or inside a Docker container. Running in Docker is recommended to ensure the environment matches production exactly.
-
-### Option A: Run in Docker (Recommended)
-
-This requires no local setup (no python or pip install needed).
-
-```bash
-# Run tests inside the container and show results
-docker run --rm leaguestats:v1 pytest
-
-# Run with verbose output to see each test case
-docker run --rm leaguestats:v1 pytest -v
-```
-
-### Option B: Run Locally
-
-Requires dependencies to be installed locally.
-
-```Bash
-pytest
-```
-
-**Linux:**
-
-```bash
-pytest -v
-```
-
-### 📝 API Endpoints
-
-| Method     | Path                | Description                     |
-| :--------- | :------------------ | :------------------------------ |
-| **GET**    | /api/v1/movies/     | List movies                     |
-| **GET**    | /api/v1/movies/{id} | Get details of a specific movie |
-| **POST**   | /api/v1/movies/     | Create a new movie              |
-| **PUT**    | /api/v1/movies/{id} | Update an existing movie        |
-| **DELETE** | /api/v1/movies/{id} | Permanently delete a movie      |
-
-LeagueStats is not endorsed by Riot Games and does not reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot Games, Inc
+---
+**Note**: LeagueStats is a fan-made project and isn't endorsed by Riot Games.
