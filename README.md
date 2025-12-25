@@ -56,7 +56,7 @@ LeagueStats/
 
 ## ⚡ Getting Started (Recommended)
 
-The easiest way to run the application is using **Docker Compose**, which starts both the backend and frontend services.
+The easiest way to run the application is using **Docker Compose**, which starts both the backend and frontend services automatically.
 
 ### 1. Build and Run
 ```bash
@@ -75,29 +75,101 @@ docker compose up --build
 
 ## 💻 Local Development
 
-If you prefer running services individually without Docker:
+If you prefer running services individually without Docker, follow the specific instructions for your operating system.
 
-### Backend
-1. Navigate to `backend/`
-2. Install dependencies (using `uv` or `pip`):
-   ```bash
-   uv sync  # or pip install -r requirements.txt if available
-   ```
-3. Run the server:
-   ```bash
-   uv run uvicorn app.main:app --reload
-   ```
+### Prerequisites
+- **Python 3.13+** (Recommended to use `uv` for management)
+- **Node.js** (for Frontend)
 
-### Frontend
-1. Navigate to `frontend/`
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Start dev server:
-   ```bash
-   npm run dev
-   ```
+### 🪟 Windows Setup
+
+**1. Backend**
+```powershell
+cd backend
+
+# Create virtual environment
+uv venv --python 3.13
+
+# Activate environment
+.venv\Scripts\activate
+
+# Install dependencies
+uv pip install .
+
+# Seed Database
+python -m app.seed
+
+# Run Server
+uvicorn app.main:app --reload
+```
+
+**2. Frontend**
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+### 🐧 Linux / macOS Setup
+
+**1. Backend**
+```bash
+cd backend
+
+# Create virtual environment
+uv venv --python 3.13
+
+# Activate environment
+source .venv/bin/activate
+
+# Install dependencies
+uv pip install .
+
+# Seed Database
+python -m app.seed
+# OR if not activated: uv run python -m app.seed
+
+# Run Server
+uvicorn app.main:app --reload
+```
+
+**2. Frontend**
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+---
+
+## 🧪 Running Tests
+
+You can run the full test suite either locally or inside a Docker container.
+
+### Option A: Run in Docker (Recommended)
+Matches the production environment exactly.
+
+```bash
+# Run tests inside the container
+docker compose run --rm backend pytest
+
+# Run with verbose output
+docker compose run --rm backend pytest -v
+```
+
+### Option B: Run Locally
+Requires the backend environment to be active (see Local Development steps).
+
+**Windows / Linux / macOS**
+```bash
+# Ensure your venv is activated first!
+pytest
+
+# Verbose
+pytest -v
+```
+
+---
 
 ## 📝 API Endpoints
 
