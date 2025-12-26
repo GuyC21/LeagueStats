@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import { getAllChampions } from "../api/champions";
 
-const useChampions = (role) => {
+const useChampions = (role, options = {}) => {
+  const { limit = 50 } = options;
   const [champions, setChampions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -16,7 +17,6 @@ const useChampions = (role) => {
 
       try {
         setLoading(true);
-        const limit = 50;
         const data = await getAllChampions(role, offset, limit);
         
         if (data.length < limit) {
@@ -39,7 +39,7 @@ const useChampions = (role) => {
 
   const loadMore = () => {
     if (!loading && hasMore) {
-      setOffset((prev) => prev + 50);
+      setOffset((prev) => prev + limit);
     }
   };
 

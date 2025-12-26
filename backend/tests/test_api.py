@@ -181,7 +181,7 @@ def test_read_champions_pagination(client: TestClient):
 
 def test_read_champions_limit_exceeded(client: TestClient):
     """Verify that asking for too many champions triggers a validation error"""
-    response = client.get("/api/v1/champions/?limit=101")
+    response = client.get("/api/v1/champions/?limit=1001")
     assert response.status_code == 422  # Validation Error
 
 

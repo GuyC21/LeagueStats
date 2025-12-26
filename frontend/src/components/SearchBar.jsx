@@ -16,7 +16,7 @@ const SearchBar = () => {
   useEffect(() => {
     const fetchChampions = async () => {
       try {
-        const data = await getAllChampions("ALL");
+        const data = await getAllChampions("ALL", 0, 1000);
         setChampions(data);
       } catch (err) {
         console.error("Failed to fetch champions for search", err);

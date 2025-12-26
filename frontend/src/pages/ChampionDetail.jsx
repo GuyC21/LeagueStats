@@ -2,11 +2,13 @@ import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { getChampionById } from "../api/champions";
 import { getChampionSkins, getRiotName } from "../api/riot";
+import { EditChampionModal } from "../components";
 
 function ChampionDetail() {
   const { id } = useParams();
   const [champ, setChamp] = useState(null);
   const [skins, setSkins] = useState([]);
+  const [isEditOpen, setIsEditOpen] = useState(false);
 
   useEffect(() => {
     const loadData = async () => {
@@ -82,18 +84,18 @@ function ChampionDetail() {
             Trend: {champ.trend}
           </p>
           <button
+            onClick={() => setIsEditOpen(true)}
             style={{
               width: "100%",
               padding: "10px",
-              background: "#2c2c2f",
+              background: "#007bff",
               color: "white",
               border: "none",
               borderRadius: "4px",
-              cursor: "not-allowed",
+              cursor: "pointer",
             }}
-            disabled
           >
-            Edit Champion (Coming Soon)
+            Edit Champion
           </button>
         </div>
       </div>
@@ -118,6 +120,14 @@ function ChampionDetail() {
           ))}
         </div>
       </div>
+    
+       {isEditOpen && (
+        <EditChampionModal 
+          champion={champ} 
+          onClose={() => setIsEditOpen(false)} 
+          onChampionUpdated={() => window.location.reload()} 
+        />
+      )}
     </div>
   );
 }

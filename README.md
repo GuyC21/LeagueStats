@@ -1,4 +1,22 @@
-# LeagueStats
+# ⚡ LeagueStats.gg
+
+A lightweight champion statistics interface for League of Legends.
+
+## 🚀 How to Run
+
+1.  **Prerequisites**: Docker Desktop must be installed and running.
+2.  **Start Application**:
+    ```bash
+    docker compose up --build
+    ```
+    (Note: This starts both the Backend API and the Frontend Interface).
+
+3.  **Access App**:
+    - **Frontend**: Open [http://localhost:5173](http://localhost:5173) in your browser.
+    - **Backend API**: Open [http://localhost:8000/docs](http://localhost:8000/docs) for Swagger UI.
+
+---
+
 
 A League of Legends champion statistics application built with **FastAPI**, **SQLModel**, and **Docker**, featuring a **React** (Vite) frontend.
 
@@ -36,22 +54,22 @@ LeagueStats/
 ├── backend/
 │   ├── app/
 │   │   ├── api/            # API Route Handlers
-│   │   ├── core/           # Configuration
-│   │   ├── crud/           # Database Logic
-│   │   ├── db/             # Database Connection
-│   │   ├── models/         # Database Table Definitions
-│   │   ├── schemas/        # Pydantic DTOs
-│   │   ├── main.py         # App Entrypoint
-│   │   └── seed.py         # Database Seeding Script
-│   ├── data/               # Data storage
-│   ├── tests/              # Test Suite
-│   └── Dockerfile
+│   │   ├── core/           # Configuration & Settings
+│   │   ├── models/         # SQLModel Database Models
+│   │   ├── schemas/        # Pydantic Schemas (DTOs)
+│   │   ├── services/       # Business Logic Layer
+│   │   ├── main.py         # Application Entrypoint
+│   │   └── database.py     # Database Connection Logic
+│   ├── tests/              # Pytest Suite
+│   ├── requirements.txt    # Python Dependencies
+│   └── Dockerfile          # Backend Container Config
 ├── frontend/
-│   ├── src/                # React Source Code
+│   ├── src/                # React Components & Logic
 │   ├── public/             # Static Assets
-│   └── Dockerfile
-├── docker-compose.yml      # Orchestration
-└── README.md
+│   ├── package.json        # Node Dependencies
+│   └── Dockerfile          # Frontend Container Config
+├── docker-compose.yml      # Multi-container Orchestration
+└── README.md               # Project Documentation
 ```
 
 ## ⚡ Getting Started (Recommended)

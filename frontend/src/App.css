@@ -397,3 +397,26 @@ body {
   font-weight: 500;
   text-transform: capitalize;
 }
+
+/* Modal Form Styles */
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 0.9rem;
+  color: #ccc;
+}
+.form-group input, .form-group select {
+  width: 100%;
+  padding: 8px;
+  background: #2b2b2e;
+  border: 1px solid #444;
+  color: white;
+  border-radius: 4px;
+}
+.form-row {
+  display: flex;
+  gap: 15px;
+}
+.form-row .form-group {
+  flex: 1;
+}
