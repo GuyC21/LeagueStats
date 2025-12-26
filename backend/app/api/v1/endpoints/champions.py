@@ -32,7 +32,7 @@ def reset_database(session: Session = Depends(get_session)):
 def read_champions(
     session: Session = Depends(get_session),
     offset: int = 0,
-    limit: int = Query(default=100),
+    limit: int = Query(default=1000),
     role: str | None = Query(default=None, description="Filter by lane (TOP, JUNGLE, MID, ADC, SUPPORT)")
 ):
     return crud_champion.get_champions(session=session, offset=offset, limit=limit, role=role)

@@ -122,4 +122,4 @@ function ChampionDetail() {
   );
 }
 
-export default ChampionDetail;
+export { ChampionDetail };

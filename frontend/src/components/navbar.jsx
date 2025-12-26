@@ -1,16 +1,15 @@
-import { Link } from "react-router-dom"; // Essential for the logo link
+import { Link } from "react-router-dom";
+import SearchBar from "./SearchBar";
 
-const Navbar = ({ onSearch }) => (
-  <nav className="navbar">
-    <Link to="/" style={{ textDecoration: "none" }}>
-      <h1>⚡ LeagueStats.gg</h1>
-    </Link>
-    <input
-      className="search-bar"
-      placeholder="Search Champion..."
-      onChange={(e) => onSearch(e.target.value)}
-    />
-  </nav>
-);
+const Navbar = () => {
+  return (
+    <nav className="navbar">
+      <Link to="/" style={{ textDecoration: "none" }}>
+        <h1>⚡ LeagueStats.gg</h1>
+      </Link>
+      <SearchBar />
+    </nav>
+  );
+};
 
 export default Navbar;

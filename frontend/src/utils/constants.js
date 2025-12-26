@@ -7,3 +7,11 @@ export const TIER_WEIGHTS = {
   D: 1,
   Unknown: 0,
 };
+
+export const ROLE_WEIGHTS = {
+  TOP: 5,
+  JUNGLE: 4,
+  MID: 3,
+  ADC: 2,
+  SUPPORT: 1,
+};
