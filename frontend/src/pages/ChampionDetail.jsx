@@ -1,0 +1,125 @@
+import { useState, useEffect } from "react";
+import { useParams } from "react-router-dom";
+import { getChampionById } from "../api/champions";
+import { getChampionSkins, getRiotName } from "../api/riot";
+
+function ChampionDetail() {
+  const { id } = useParams();
+  const [champ, setChamp] = useState(null);
+  const [skins, setSkins] = useState([]);
+
+  useEffect(() => {
+    const loadData = async () => {
+      // 1. Fetch our DB stats
+      const championData = await getChampionById(id);
+      setChamp(championData);
+
+      // 2. Fetch Skins from Riot DataDragon
+      const skinData = await getChampionSkins(championData.name);
+      setSkins(skinData);
+    };
+    loadData();
+  }, [id]);
+
+  if (!champ) return <div className="container">Loading...</div>;
+
+  return (
+    <div>
+      {/* Hero Header */}
+      <div className="hero">
+        <img
+          src={`https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${getRiotName(
+            champ.name
+          )}_0.jpg`}
+          className="hero-bg"
+          alt="bg"
+        />
+        <div className="hero-content">
+          <img src={champ.image_url} className="hero-avatar" alt="avatar" />
+          <div className="champ-title">
+            <h1>{champ.name}</h1>
+            <span>
+              {champ.role} • {champ.champion_class}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div className="container detail-grid">
+        {/* Left Col: Stats */}
+        <div className="card">
+          <h2>📊 Season Stats</h2>
+          <div className="stat-row">
+            <span className="stat-label">Win Rate</span>
+            <span className={`stat-val ${champ.win_rate >= 50 ? "text-green" : "text-red"}`}>
+              {champ.win_rate}%
+            </span>
+          </div>
+          <div className="stat-row">
+            <span className="stat-label">Pick Rate</span>
+            <span className="stat-val">{champ.pick_rate}%</span>
+          </div>
+          <div className="stat-row">
+            <span className="stat-label">Ban Rate</span>
+            <span className="stat-val">{champ.ban_rate}%</span>
+          </div>
+          <div className="stat-row">
+            <span className="stat-label">Tier</span>
+            <span className="stat-val tier-badge">{champ.tier}</span>
+          </div>
+          <div className="stat-row">
+            <span className="stat-label">KDA</span>
+            <span className="stat-val">{champ.kda}</span>
+          </div>
+        </div>
+
+        {/* Right Col: Admin Actions */}
+        <div className="card">
+          <h3>⚙️ Management</h3>
+          <p style={{ color: "#888", fontSize: "0.9rem" }}>
+            Database ID: {champ.id} <br />
+            Score: {champ.score} <br />
+            Trend: {champ.trend}
+          </p>
+          <button
+            style={{
+              width: "100%",
+              padding: "10px",
+              background: "#2c2c2f",
+              color: "white",
+              border: "none",
+              borderRadius: "4px",
+              cursor: "not-allowed",
+            }}
+            disabled
+          >
+            Edit Champion (Coming Soon)
+          </button>
+        </div>
+      </div>
+
+      {/* Skins Section */}
+      <div className="container">
+        <h2>🎨 Skins Gallery</h2>
+        <div className="skins-scroll">
+          {skins.map((skin) => (
+            <div key={skin.id} className="skin-card">
+              <img
+                src={`https://ddragon.leagueoflegends.com/cdn/img/champion/loading/${getRiotName(
+                  champ.name
+                )}_${skin.num}.jpg`}
+                className="skin-img"
+                alt={skin.name}
+              />
+              <div className="skin-name">
+                {skin.name === "default" ? "Base Skin" : skin.name}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default ChampionDetail;
