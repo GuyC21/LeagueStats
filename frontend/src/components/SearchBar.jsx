@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { getAllChampions } from "../api/champions";
 import { ROLE_ICONS } from "../utils/icons";
 import "../App.css"; // Ensure styles are available

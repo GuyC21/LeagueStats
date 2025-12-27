@@ -102,10 +102,6 @@ export function EditChampionModal({ champion, onClose, onChampionUpdated }) {
   );
 }
 
-// Reuse styles from AddModal or define new ones. 
-// For simplicity I'll redefine them or we could move them to CSS. 
-// Given the user wants quick implementation:
-
 const overlayStyle = {
   position: "fixed", top: 0, left: 0, right: 0, bottom: 0,
   backgroundColor: "rgba(0,0,0,0.7)", zIndex: 1000,

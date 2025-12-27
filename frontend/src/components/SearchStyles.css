@@ -1,12 +1,9 @@
-/* Append these styles to the end of App.css */
 
-/* Search Component */
 .search-container {
   position: relative;
   width: 300px;
 }
 
-/* Reuse existing search-bar style but ensure width is handled by container */
 .search-bar {
   width: 100%;
   box-sizing: border-box; /* Ensure padding doesn't affect width */
