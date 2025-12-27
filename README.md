@@ -49,28 +49,31 @@ Designed to demonstrate advanced software architecture patterns, including Servi
 
 ## 📂 Project Structure
 
-```text
 LeagueStats/
 ├── backend/
 │   ├── app/
-│   │   ├── api/            # API Route Handlers
-│   │   ├── core/           # Configuration & Settings
-│   │   ├── models/         # SQLModel Database Models
-│   │   ├── schemas/        # Pydantic Schemas (DTOs)
-│   │   ├── services/       # Business Logic Layer
-│   │   ├── main.py         # Application Entrypoint
-│   │   └── database.py     # Database Connection Logic
-│   ├── tests/              # Pytest Suite
-│   ├── requirements.txt    # Python Dependencies
-│   └── Dockerfile          # Backend Container Config
+│   │   ├── api/            # API route handlers and endpoints
+│   │   ├── core/           # App configuration, settings, and constants
+│   │   ├── db/             # Database engine and session management
+│   │   ├── models/         # SQLModel database entities
+│   │   ├── schemas/        # Pydantic models for data validation (DTOs)
+│   │   ├── services/       # Business logic layer
+│   │   └── main.py         # FastAPI application entrypoint
+│   ├── data/               # CSV files for database seeding
+│   ├── tests/              # Pytest suite for unit and integration testing
+│   ├── .env.example        # Template for backend environment variables
+│   ├── Dockerfile          # Backend container configuration
+│   └── requirements.txt    # Python project dependencies
 ├── frontend/
-│   ├── src/                # React Components & Logic
-│   ├── public/             # Static Assets
-│   ├── package.json        # Node Dependencies
-│   └── Dockerfile          # Frontend Container Config
-├── docker-compose.yml      # Multi-container Orchestration
-└── README.md               # Project Documentation
-```
+│   ├── src/                # React components, hooks, and state management
+│   ├── public/             # Static assets (images, icons)
+│   ├── index.html          # Vite entry point
+│   ├── package.json        # Node.js dependencies and scripts
+│   ├── Dockerfile          # Frontend container configuration
+│   └── vite.config.js      # Vite build configuration
+├── docker-compose.yml      # Multi-container orchestration (Backend, Frontend, DB)
+├── .gitignore              # Files to exclude from version control
+└── README.md               # Project documentation and setup guide
 
 ## ⚡ Getting Started (Recommended)
 

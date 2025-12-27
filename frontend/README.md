@@ -1,18 +1,51 @@
-# React + Vite
+# Frontend Application
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is the frontend of our application, built with **React** and **Vite**. It is optimized for performance and developer productivity.
 
-Currently, two official plugins are available:
+## 🚀 Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Framework:** [React](https://react.dev/)
+- **Build Tool:** [Vite](https://vitejs.dev/)
+- **Compiler:** [React Compiler](https://react.dev/learn/react-compiler) (Enabled for automatic performance optimizations)
+- **Linting:** [ESLint](https://eslint.org/)
 
-## React Compiler
+## 🛠️ Getting Started
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+### Prerequisites
 
-Note: This will impact Vite dev & build performances.
+Ensure you have [Node.js](https://nodejs.org/) installed.
 
-## Expanding the ESLint configuration
+### Installation
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+cd frontend
+npm install
+```
+
+### Development
+
+To start the development server with Hot Module Replacement (HMR):
+
+```bash
+npm run dev
+```
+
+### Build
+
+To create a production-ready build in the `dist` folder:
+
+```bash
+npm run build
+```
+
+## 📁 Project Overview
+
+- **React Compiler:** This project uses the experimental React Compiler to automatically optimize re-renders. Note that this may slightly impact build and dev server performance in exchange for better runtime efficiency.
+- **Fast Refresh:** Powered by Vite, providing near-instant updates in the browser when you save changes.
+- **Linting:** ESLint is configured to maintain code quality. For production applications, we recommend extending this with TypeScript and type-aware rules.
+
+## 📖 Learn More
+
+- [Vite Documentation](https://vitejs.dev/guide/)
+- [React Documentation](https://react.dev/)
+- [React Compiler Guide](https://react.dev/learn/react-compiler)
