@@ -184,10 +184,13 @@ Requires the backend environment to be active (see Local Development steps).
 **Windows / Linux / macOS**
 ```bash
 # Ensure your venv is activated first!
-pytest
-
-# Verbose
 pytest -v
+```
+
+**Linux / macOS / WSL (Recommended with `uv`)**
+If you are using `uv`, you can run tests directly without manually activating the environment:
+```bash
+uv run pytest -v
 ```
 
 ---
