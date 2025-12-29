@@ -49,6 +49,7 @@ Designed to demonstrate advanced software architecture patterns, including Servi
 
 ## 📂 Project Structure
 
+```text
 LeagueStats/
 ├── backend/
 │   ├── app/
@@ -74,6 +75,7 @@ LeagueStats/
 ├── docker-compose.yml      # Multi-container orchestration (Backend, Frontend, DB)
 ├── .gitignore              # Files to exclude from version control
 └── README.md               # Project documentation and setup guide
+```
 
 ## ⚡ Getting Started (Recommended)
 
