@@ -1,19 +1,17 @@
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware # <--- IMPORT THIS
+from fastapi.middleware.cors import CORSMiddleware  # <--- IMPORT THIS
 from app.db.session import create_db_and_tables
 from app.api.v1.endpoints import champions
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     create_db_and_tables()
     yield
 
-app = FastAPI(
-    title="LeagueStats API",
-    version="1.0",
-    lifespan=lifespan
-)
+
+app = FastAPI(title="LeagueStats API", version="1.0", lifespan=lifespan)
 
 origins = [
     "http://localhost:5173",
@@ -29,6 +27,7 @@ app.add_middleware(
 )
 
 app.include_router(champions.router, prefix="/api/v1/champions", tags=["champions"])
+
 
 @app.get("/")
 def root():

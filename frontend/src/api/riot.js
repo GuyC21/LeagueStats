@@ -23,6 +23,10 @@ export function getRiotName(name) {
     "Vel'Koz": "Velkoz",
     "Cho'Gath": "Chogath",
     "Bel'Veth": "Belveth",
+    "Kai'Sa": "Kaisa",
+    "Kog'Maw": "KogMaw",
+    "Rek'Sai": "RekSai",
+    "Nunu & Willump": "Nunu",
   };
 
   if (exceptions[name]) return exceptions[name];

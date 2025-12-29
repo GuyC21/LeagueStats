@@ -1,4 +1,22 @@
-# LeagueStats
+# ⚡ LeagueStats.gg
+
+A lightweight champion statistics interface for League of Legends.
+
+## 🚀 How to Run
+
+1.  **Prerequisites**: Docker Desktop must be installed and running.
+2.  **Start Application**:
+    ```bash
+    docker compose up --build
+    ```
+    (Note: This starts both the Backend API and the Frontend Interface).
+
+3.  **Access App**:
+    - **Frontend**: Open [http://localhost:5173](http://localhost:5173) in your browser.
+    - **Backend API**: Open [http://localhost:8000/docs](http://localhost:8000/docs) for Swagger UI.
+
+---
+
 
 A League of Legends champion statistics application built with **FastAPI**, **SQLModel**, and **Docker**, featuring a **React** (Vite) frontend.
 
@@ -35,23 +53,28 @@ Designed to demonstrate advanced software architecture patterns, including Servi
 LeagueStats/
 ├── backend/
 │   ├── app/
-│   │   ├── api/            # API Route Handlers
-│   │   ├── core/           # Configuration
-│   │   ├── crud/           # Database Logic
-│   │   ├── db/             # Database Connection
-│   │   ├── models/         # Database Table Definitions
-│   │   ├── schemas/        # Pydantic DTOs
-│   │   ├── main.py         # App Entrypoint
-│   │   └── seed.py         # Database Seeding Script
-│   ├── data/               # Data storage
-│   ├── tests/              # Test Suite
-│   └── Dockerfile
+│   │   ├── api/            # API route handlers and endpoints
+│   │   ├── core/           # App configuration, settings, and constants
+│   │   ├── db/             # Database engine and session management
+│   │   ├── models/         # SQLModel database entities
+│   │   ├── schemas/        # Pydantic models for data validation (DTOs)
+│   │   ├── services/       # Business logic layer
+│   │   └── main.py         # FastAPI application entrypoint
+│   ├── data/               # CSV files for database seeding
+│   ├── tests/              # Pytest suite for unit and integration testing
+│   ├── .env.example        # Template for backend environment variables
+│   ├── Dockerfile          # Backend container configuration
+│   └── requirements.txt    # Python project dependencies
 ├── frontend/
-│   ├── src/                # React Source Code
-│   ├── public/             # Static Assets
-│   └── Dockerfile
-├── docker-compose.yml      # Orchestration
-└── README.md
+│   ├── src/                # React components, hooks, and state management
+│   ├── public/             # Static assets (images, icons)
+│   ├── index.html          # Vite entry point
+│   ├── package.json        # Node.js dependencies and scripts
+│   ├── Dockerfile          # Frontend container configuration
+│   └── vite.config.js      # Vite build configuration
+├── docker-compose.yml      # Multi-container orchestration (Backend, Frontend, DB)
+├── .gitignore              # Files to exclude from version control
+└── README.md               # Project documentation and setup guide
 ```
 
 ## ⚡ Getting Started (Recommended)
@@ -163,10 +186,13 @@ Requires the backend environment to be active (see Local Development steps).
 **Windows / Linux / macOS**
 ```bash
 # Ensure your venv is activated first!
-pytest
-
-# Verbose
 pytest -v
+```
+
+**Linux / macOS / WSL (Recommended with `uv`)**
+If you are using `uv`, you can run tests directly without manually activating the environment:
+```bash
+uv run pytest -v
 ```
 
 ---

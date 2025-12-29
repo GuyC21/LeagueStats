@@ -1,10 +1,11 @@
 from sqlmodel import SQLModel, Field
 from pydantic import computed_field, field_validator
 
+
 class ChampionBase(SQLModel):
     # Duplicates allowed (for different roles like Yasuo Mid vs Top)
-    name: str = Field(index=True, max_length=100) 
-    
+    name: str = Field(index=True, max_length=100)
+
     champion_class: str = Field(max_length=50)
     role: str = Field(max_length=20)
     tier: str = Field(max_length=10)
@@ -20,19 +21,19 @@ class ChampionBase(SQLModel):
     def image_url(self) -> str:
         # 1. Handle Riot's weird naming exceptions
         exceptions = {
-            "Kha'Zix": "Khazix",      # Case sensitivity: KhaZix -> Khazix
-            "Cho'Gath": "Chogath",    # ChoGath -> Chogath
+            "Kha'Zix": "Khazix",  # Case sensitivity: KhaZix -> Khazix
+            "Cho'Gath": "Chogath",  # ChoGath -> Chogath
             "Vel'Koz": "Velkoz",
             "Kai'Sa": "Kaisa",
             "Bel'Veth": "Belveth",
             "Kog'Maw": "KogMaw",
             "Rek'Sai": "RekSai",
-            "Wukong": "MonkeyKing",   # The biggest exception!
+            "Wukong": "MonkeyKing",  # The biggest exception!
             "Renata Glasc": "Renata",
             "Nunu & Willump": "Nunu",
             "LeBlanc": "Leblanc",
         }
-        
+
         if self.name in exceptions:
             clean_name = exceptions[self.name]
         else:
@@ -46,14 +47,17 @@ class ChampionBase(SQLModel):
     @classmethod
     def check_percentages(cls, value):
         if value is not None and (value < 0 or value > 100):
-            pass 
+            pass
         return value
+
 
 class Champion(ChampionBase, table=True):
     id: int | None = Field(default=None, primary_key=True)
 
+
 class ChampionCreate(ChampionBase):
     pass
+
 
 class ChampionUpdate(SQLModel):
     # Completely optional fields for updates
@@ -73,8 +77,9 @@ class ChampionUpdate(SQLModel):
     @classmethod
     def check_percentages(cls, value):
         if value is not None and (value < 0 or value > 100):
-            pass 
+            pass
         return value
+
 
 class ChampionRead(ChampionBase):
     id: int

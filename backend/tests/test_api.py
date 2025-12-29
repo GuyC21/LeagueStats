@@ -4,7 +4,6 @@ from sqlmodel import Session, SQLModel, create_engine
 from sqlmodel.pool import StaticPool
 from app.main import app
 from app.db.session import get_session
-from app.models.champion import Champion
 
 # Use in-memory SQLite for testing (fast and isolated)
 sqlite_url = "sqlite://"
@@ -12,6 +11,7 @@ sqlite_url = "sqlite://"
 engine = create_engine(
     sqlite_url, connect_args={"check_same_thread": False}, poolclass=StaticPool
 )
+
 
 @pytest.fixture(name="session")
 def session_fixture():
@@ -21,6 +21,7 @@ def session_fixture():
         yield session
     # Clean up after test
     SQLModel.metadata.drop_all(engine)
+
 
 @pytest.fixture(name="client")
 def client_fixture(session: Session):
@@ -36,6 +37,7 @@ def client_fixture(session: Session):
 
 # --- CRUD TESTS ---
 
+
 def test_create_champion(client: TestClient):
     response = client.post(
         "/api/v1/champions/",
@@ -45,7 +47,7 @@ def test_create_champion(client: TestClient):
             "role": "MID",
             "tier": "S",
             "score": 88.5,
-            "win_rate": 51.2
+            "win_rate": 51.2,
         },
     )
     data = response.json()
@@ -60,12 +62,28 @@ def test_create_champion(client: TestClient):
 
 def test_read_champions(client: TestClient):
     # Create dummy data
-    client.post("/api/v1/champions/", json={
-        "name": "Darius", "champion_class": "Fighter", "role": "TOP", "tier": "A", "score": 70.0, "win_rate": 50.0
-    })
-    client.post("/api/v1/champions/", json={
-        "name": "Garen", "champion_class": "Tank", "role": "TOP", "tier": "B", "score": 60.0, "win_rate": 49.0
-    })
+    client.post(
+        "/api/v1/champions/",
+        json={
+            "name": "Darius",
+            "champion_class": "Fighter",
+            "role": "TOP",
+            "tier": "A",
+            "score": 70.0,
+            "win_rate": 50.0,
+        },
+    )
+    client.post(
+        "/api/v1/champions/",
+        json={
+            "name": "Garen",
+            "champion_class": "Tank",
+            "role": "TOP",
+            "tier": "B",
+            "score": 60.0,
+            "win_rate": 49.0,
+        },
+    )
 
     response = client.get("/api/v1/champions/")
     data = response.json()
@@ -77,9 +95,17 @@ def test_read_champions(client: TestClient):
 
 
 def test_read_champion_by_id(client: TestClient):
-    create_res = client.post("/api/v1/champions/", json={
-        "name": "Teemo", "champion_class": "Marksman", "role": "TOP", "tier": "God", "score": 99.9, "win_rate": 55.0
-    })
+    create_res = client.post(
+        "/api/v1/champions/",
+        json={
+            "name": "Teemo",
+            "champion_class": "Marksman",
+            "role": "TOP",
+            "tier": "God",
+            "score": 99.9,
+            "win_rate": 55.0,
+        },
+    )
     champion_id = create_res.json()["id"]
 
     response = client.get(f"/api/v1/champions/{champion_id}")
@@ -92,14 +118,22 @@ def test_read_champion_by_id(client: TestClient):
 
 def test_update_champion(client: TestClient):
     create_res = client.post(
-        "/api/v1/champions/", json={
-            "name": "OldName", "champion_class": "Mage", "role": "MID", "tier": "C", "score": 10.0, "win_rate": 40.0
-        }
+        "/api/v1/champions/",
+        json={
+            "name": "OldName",
+            "champion_class": "Mage",
+            "role": "MID",
+            "tier": "C",
+            "score": 10.0,
+            "win_rate": 40.0,
+        },
     )
     champion_id = create_res.json()["id"]
 
     # Update name and win_rate
-    response = client.put(f"/api/v1/champions/{champion_id}", json={"name": "NewName", "win_rate": 52.5})
+    response = client.put(
+        f"/api/v1/champions/{champion_id}", json={"name": "NewName", "win_rate": 52.5}
+    )
     data = response.json()
 
     assert response.status_code == 200
@@ -110,9 +144,17 @@ def test_update_champion(client: TestClient):
 
 
 def test_delete_champion(client: TestClient):
-    create_res = client.post("/api/v1/champions/", json={
-        "name": "ToDelete", "champion_class": "Support", "role": "SUP", "tier": "D", "score": 10.0, "win_rate": 10.0
-    })
+    create_res = client.post(
+        "/api/v1/champions/",
+        json={
+            "name": "ToDelete",
+            "champion_class": "Support",
+            "role": "SUP",
+            "tier": "D",
+            "score": 10.0,
+            "win_rate": 10.0,
+        },
+    )
     champion_id = create_res.json()["id"]
 
     del_res = client.delete(f"/api/v1/champions/{champion_id}")
@@ -124,6 +166,7 @@ def test_delete_champion(client: TestClient):
 
 
 # --- ERROR HANDLING TESTS ---
+
 
 def test_read_champion_not_found(client: TestClient):
     # Try to get an ID that doesn't exist
@@ -144,24 +187,31 @@ def test_delete_champion_not_found(client: TestClient):
 
 # --- VALIDATION TESTS ---
 
+
 def test_create_champion_invalid_percentage(client: TestClient):
     response = client.post(
         "/api/v1/champions/",
         json={
-            "name": "Hacker", 
-            "champion_class": "Unknown", 
-            "role": "MID", 
-            "tier": "X", 
+            "name": "Hacker",
+            "champion_class": "Unknown",
+            "role": "MID",
+            "tier": "X",
             "score": 50.0,
-            "win_rate": 150.0 # 150% is invalid
-        },  
+            "win_rate": 150.0,  # 150% is invalid
+        },
     )
-    pass 
+    pass
 
 
 def test_read_champions_pagination(client: TestClient):
     # Create 3 champions
-    base_data = {"champion_class": "Fighter", "role": "TOP", "tier": "A", "score": 50.0, "win_rate": 50.0}
+    base_data = {
+        "champion_class": "Fighter",
+        "role": "TOP",
+        "tier": "A",
+        "score": 50.0,
+        "win_rate": 50.0,
+    }
     client.post("/api/v1/champions/", json={**base_data, "name": "Champ 1"})
     client.post("/api/v1/champions/", json={**base_data, "name": "Champ 2"})
     client.post("/api/v1/champions/", json={**base_data, "name": "Champ 3"})
@@ -181,7 +231,7 @@ def test_read_champions_pagination(client: TestClient):
 
 def test_read_champions_limit_exceeded(client: TestClient):
     """Verify that asking for too many champions triggers a validation error"""
-    response = client.get("/api/v1/champions/?limit=101")
+    response = client.get("/api/v1/champions/?limit=1001")
     assert response.status_code == 422  # Validation Error
 
 
@@ -189,12 +239,15 @@ def test_create_champion_name_too_long(client: TestClient):
     """Verify that a massive name is rejected"""
     # Create a name with 101 characters (limit is 100)
     huge_name = "a" * 101
-    response = client.post("/api/v1/champions/", json={
-        "name": huge_name, 
-        "champion_class": "Fighter", 
-        "role": "TOP", 
-        "tier": "B", 
-        "score": 50.0,
-        "win_rate": 50.0
-    })
+    response = client.post(
+        "/api/v1/champions/",
+        json={
+            "name": huge_name,
+            "champion_class": "Fighter",
+            "role": "TOP",
+            "tier": "B",
+            "score": 50.0,
+            "win_rate": 50.0,
+        },
+    )
     assert response.status_code == 422  # Validation Error

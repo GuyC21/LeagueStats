@@ -1,11 +1,13 @@
 from sqlmodel import SQLModel, Field
 from pydantic import field_validator, computed_field
 
+
 # 1. Helper function for validation (Adapted for percentages 0-100)
 def validate_percentage(value: float | None) -> float | None:
     if value is not None and (value < 0 or value > 100):
         raise ValueError("Percentage must be between 0 and 100")
     return value
+
 
 class ChampionBase(SQLModel):
     name: str = Field(index=True, max_length=100)
@@ -14,11 +16,11 @@ class ChampionBase(SQLModel):
     role: str = Field(max_length=20)
     tier: str = Field(max_length=10)
     score: float | None = Field(default=None)
-    trend: float | None = Field(default=None) 
+    trend: float | None = Field(default=None)
     win_rate: float | None = Field(default=None)
-    role_rate: float | None = Field(default=None) 
-    pick_rate: float | None = Field(default=None)   
-    ban_rate: float | None = Field(default=None)   
+    role_rate: float | None = Field(default=None)
+    pick_rate: float | None = Field(default=None)
+    ban_rate: float | None = Field(default=None)
     kda: float | None = Field(default=None)
 
     # ---------------------------------------------------------

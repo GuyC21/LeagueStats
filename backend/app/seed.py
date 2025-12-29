@@ -10,6 +10,7 @@ logger = logging.getLogger(__name__)
 
 CSV_FILE_PATH = os.path.join(os.path.dirname(__file__), "../data/stats.csv")
 
+
 def clean_pct(value: str) -> float | None:
     """
     Converts string percentages (e.g., '51.76%') to float (51.76).
@@ -21,6 +22,7 @@ def clean_pct(value: str) -> float | None:
         return float(value.replace("%", "").strip())
     except ValueError:
         return None
+
 
 def seed_db():
     """
@@ -67,7 +69,7 @@ def seed_db():
                             role_rate=clean_pct(row["Role %"]),
                             pick_rate=clean_pct(row["Pick %"]),
                             ban_rate=clean_pct(row["Ban %"]),
-                            kda=float(row["KDA"])
+                            kda=float(row["KDA"]),
                         )
                         session.add(champion)
 
@@ -80,7 +82,9 @@ def seed_db():
                             logger.info(f"Processed {count_added} new champions...")
 
                     except Exception as e:
-                        logger.warning(f"Skipping row for {name} ({role}) due to error: {e}")
+                        logger.warning(
+                            f"Skipping row for {name} ({role}) due to error: {e}"
+                        )
 
                 session.commit()
 
@@ -91,6 +95,7 @@ def seed_db():
 
         except Exception as e:
             logger.error(f"Failed to read CSV file: {e}")
+
 
 if __name__ == "__main__":
     seed_db()
