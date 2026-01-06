@@ -35,7 +35,23 @@ docker compose up --build
     - The Worker picks up the job, talks to Riot API, calculates stats, and saves them to the DB (slow).
 - **Logs**: `docker compose logs -f worker`
 
-## Security
-- Secrets management via `.env` (not committed).
-- Default credentials (dev only): `admin`/`admin`.
+## Security & Authentication
+- **Secrets**: Managed via `.env` (loaded by Pydantic Settings).
+- **Algorithm**: HS256 JWT.
+- **Default Admin User**:
+    - **Email**: `admin@example.com`
+    - **Password**: `admin`
+- **How to Test Auth**:
+    1. Go to Swagger UI (`/docs`).
+    2. Click "Authorize".
+    3. Enter the credentials above.
+    4. Protected endpoints (lock icon) will now work.
+
+## Async Worker (Manual Trigger)
+To manually force a refresh of champion stats (bypassing the schedule):
+```bash
+docker compose exec worker python -m scripts.refresh
+```
+- **First Run**: "Refresh started... completed."
+- **Second Run**: "Skipping (Idempotent)..."
 
