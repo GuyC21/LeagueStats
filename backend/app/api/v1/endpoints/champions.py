@@ -9,18 +9,31 @@ from app.seed import seed_db
 router = APIRouter()
 
 
+from app.models.user import User
+from app.api import deps
+
 @router.post("/", response_model=Champion, status_code=201)
-def create_champion(champion: ChampionCreate, session: Session = Depends(get_session)):
+def create_champion(
+    champion: ChampionCreate,
+    session: Session = Depends(get_session),
+    current_user: User = Depends(deps.get_current_user),
+):
     return crud_champion.create_champion(session=session, champion=champion)
 
 
 @router.post("/reset", status_code=200)
-def reset_database(session: Session = Depends(get_session)):
+def reset_database(
+    session: Session = Depends(get_session),
+    current_user: User = Depends(deps.get_current_user),
+):
     """
     Resets the database to the initial state from the CSV.
     1. Deletes all current champions.
     2. Re-runs the seed function.
     """
+    if not current_user.is_superuser:
+         raise HTTPException(status_code=400, detail="Not enough privileges")
+         
     statement = delete(Champion)
     session.exec(statement)
     session.commit()
@@ -57,6 +70,7 @@ def update_champion(
     champion_id: int,
     champion_in: ChampionUpdate,
     session: Session = Depends(get_session),
+    current_user: User = Depends(deps.get_current_user),
 ):
     db_champion = crud_champion.get_champion(session=session, champion_id=champion_id)
     if not db_champion:
@@ -67,7 +81,11 @@ def update_champion(
 
 
 @router.delete("/{champion_id}")
-def delete_champion(champion_id: int, session: Session = Depends(get_session)):
+def delete_champion(
+    champion_id: int,
+    session: Session = Depends(get_session),
+    current_user: User = Depends(deps.get_current_user),
+):
     db_champion = crud_champion.get_champion(session=session, champion_id=champion_id)
     if not db_champion:
         raise HTTPException(status_code=404, detail="Champion not found")

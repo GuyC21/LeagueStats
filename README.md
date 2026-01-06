@@ -45,6 +45,7 @@ Designed to demonstrate advanced software architecture patterns, including Servi
 
 **DevOps**
 - **Containerization**: Docker & Docker Compose
+- **Orchestration**: Redis (Queue/Cache) + Background Worker
 - **Package Manager**: uv / pip / npm
 
 ## 📂 Project Structure
@@ -72,10 +73,19 @@ LeagueStats/
 │   ├── package.json        # Node.js dependencies and scripts
 │   ├── Dockerfile          # Frontend container configuration
 │   └── vite.config.js      # Vite build configuration
-├── docker-compose.yml      # Multi-container orchestration (Backend, Frontend, DB)
+├── docker-compose.yml      # Multi-container orchestration (Backend, Frontend, DB, Redis, Worker)
 ├── .gitignore              # Files to exclude from version control
 └── README.md               # Project documentation and setup guide
 ```
+
+## 🏗️ Architecture (EX3)
+This project uses a microservices-inspired architecture:
+- **Backend**: FastAPI app serving REST endpoints.
+- **Frontend**: React SPA consuming the API.
+- **Redis**: Shared message broker and cache.
+- **Worker**: Background process for heavy lifting (e.g. syncing with Riot API).
+
+---
 
 ## ⚡ Getting Started (Recommended)
 
@@ -201,14 +211,15 @@ uv run pytest -v
 
 Base URL: `/api/v1/champions`
 
-| Method | Path | Description |
-| :--- | :--- | :--- |
-| **GET** | `/` | List all champions (supports `role` filter) |
-| **GET** | `/{id}` | Get details of a specific champion |
-| **POST** | `/` | Create a new champion stats entry |
-| **PUT** | `/{id}` | Update an existing champion |
-| **DELETE** | `/{id}` | Delete a champion |
-| **POST** | `/reset` | Reset database to initial CSV state |
+| Method | Path | Description | Access |
+| :--- | :--- | :--- | :--- |
+| **POST** | `/login/access-token` | **(New)** Login to get JWT Token | Public |
+| **GET** | `/champions/` | List all champions (supports `role` filter) | Public |
+| **GET** | `/champions/{id}` | Get details of a specific champion | Public |
+| **POST** | `/champions/` | Create a new champion stats entry | **Auth Required** |
+| **PUT** | `/champions/{id}` | Update an existing champion | **Auth Required** |
+| **DELETE** | `/champions/{id}` | Delete a champion | **Auth Required** |
+| **POST** | `/champions/reset` | Reset database to initial CSV state | **Auth Required** |
 
 ---
 **Note**: LeagueStats is a fan-made project and isn't endorsed by Riot Games.
