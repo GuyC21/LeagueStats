@@ -24,23 +24,32 @@ async def chat_with_champion(request: ChatRequest):
     user_msg = request.message
     
     # --- REAL AI MODE ---
+    # --- REAL AI MODE ---
     if settings.GEMINI_API_KEY and HAS_GENAI:
-        try:
-            genai.configure(api_key=settings.GEMINI_API_KEY)
-            
-            # Use the stable, latest Flash model verified from user logs
-            # This is safer for quotas than specific versions or previews
-            target_model = "gemini-flash-latest" 
-            model = genai.GenerativeModel(target_model)
-            
-            prompt = f"System: You are {champion_name} from League of Legends. Roleplay as this character. Be concise, act in character (angry, crazy, noble, etc depending on lore). Do not mention you are an AI.\nUser: {user_msg}"
-            
-            response = model.generate_content(prompt)
-            return ChatResponse(response=response.text)
-            
-        except Exception as e:
-            print(f"AI Connection Error (falling back to mock): {e}")
-            # Fallthrough to mock logic
+        # List of models to try (Redundancy for Free Tier Limits)
+        # If one is rate-limited (429), we try the next.
+        candidate_models = [
+            "gemini-2.5-flash",                   # Newest verified model from your logs
+            "gemini-2.0-flash-lite-preview-02-05", # "Lite" usually means better free tier quota
+            "gemini-2.0-flash",                   # Standard fallback
+            "gemini-flash-latest"                 # Ultimate fallback
+        ]
+
+        genai.configure(api_key=settings.GEMINI_API_KEY)
+        prompt = f"System: You are {champion_name} from League of Legends. Roleplay as this character. Be concise, act in character (angry, crazy, noble, etc depending on lore). Do not mention you are an AI.\nUser: {user_msg}"
+
+        for model_name in candidate_models:
+            try:
+                # print(f"DEBUG: Trying model {model_name}...") 
+                model = genai.GenerativeModel(model_name)
+                response = model.generate_content(prompt)
+                return ChatResponse(response=response.text)
+            except Exception as e:
+                print(f"AI Warning: Model {model_name} failed ({e}). Trying next...")
+                continue
+        
+        print("AI Error: All models failed. Falling back to mock.")
+        # Fallthrough to mock logic
 
     # --- MOCK FALLBACK MODE ---
     # Enhanced Mock Database

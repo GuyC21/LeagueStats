@@ -11,6 +11,7 @@ function ChampionDetail() {
   const [isEditOpen, setIsEditOpen] = useState(false);
 
   useEffect(() => {
+    setChamp(null); // Force reset to show loading state and unmount children
     const loadData = async () => {
       // 1. Fetch our DB stats
       const championData = await getChampionById(id);
@@ -122,7 +123,7 @@ function ChampionDetail() {
       </div>
 
       <div className="container">
-        <ChatSection championName={champ.name} />
+        <ChatSection key={champ.name} championName={champ.name} />
       </div>
     
        {isEditOpen && (

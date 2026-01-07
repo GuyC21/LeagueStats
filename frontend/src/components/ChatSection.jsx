@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { chatWithChampion } from "../api/champions";
 
 const ChatSection = ({ championName }) => {
@@ -7,6 +7,13 @@ const ChatSection = ({ championName }) => {
   ]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
+
+  // Reset chat when champion changes
+  useEffect(() => {
+    setMessages([
+        { sender: "system", text: `You are now chatting with ${championName}...` }
+    ]);
+  }, [championName]);
 
   const handleSend = async (e) => {
     e.preventDefault();
