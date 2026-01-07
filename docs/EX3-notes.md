@@ -55,3 +55,14 @@ docker compose exec worker python -m scripts.refresh
 - **First Run**: "Refresh started... completed."
 - **Second Run**: "Skipping (Idempotent)..."
 
+## Microservice: AI Chat
+- **Goal**: Provide an immersive "Roleplay" experience for users to talk to champions.
+- **Implementation (Phase 4)**:
+    - **Hybrid Architecture**:
+        1.  **Check for Key**: The backend checks for `GEMINI_API_KEY` in `backend/.env`.
+        2.  **Real AI Mode**: If found, it initializes the **Google Generative AI SDK** (`google-generativeai`) and calls the `gemini-flash-latest` model.
+        3.  **Mock Fallback**: If the key is missing or the API fails, it falls back to a deterministic "Mock Engine" that returns pre-written quotes based on the champion's name and input context.
+- **Setup**:
+    - Users/Graders do not *need* a key to test the app (Mock works).
+    - To enable Real AI, simply add the key to the environment variables.
+

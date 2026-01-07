@@ -29,6 +29,7 @@ Designed to demonstrate advanced software architecture patterns, including Servi
 - **Modular Architecture**: Separation of concerns using Routers, Controllers, Schemas (Pydantic), and Models (SQLModel).
 - **Database**: SQLite for development (seeded from CSV data).
 - **Containerization**: Production-ready Docker support with Docker Compose.
+- **AI Integration**: "Chat with Champion" feature powered by Google Gemini (with graceful mock fallback).
 - **Testing**: Comprehensive test suite.
 
 ## 🛠️ Tech Stack
@@ -37,6 +38,7 @@ Designed to demonstrate advanced software architecture patterns, including Servi
 - **Language**: Python 3.13+
 - **Framework**: FastAPI
 - **ORM**: SQLModel (SQLAlchemy + Pydantic)
+- **AI**: Google Generative AI SDK (Gemini Flash)
 - **Testing**: Pytest
 
 **Frontend**
@@ -59,7 +61,6 @@ LeagueStats/
 │   │   ├── db/             # Database engine and session management
 │   │   ├── models/         # SQLModel database entities
 │   │   ├── schemas/        # Pydantic models for data validation (DTOs)
-│   │   ├── services/       # Business logic layer
 │   │   └── main.py         # FastAPI application entrypoint
 │   ├── data/               # CSV files for database seeding
 │   ├── tests/              # Pytest suite for unit and integration testing
@@ -84,6 +85,7 @@ This project uses a microservices-inspired architecture:
 - **Frontend**: React SPA consuming the API.
 - **Redis**: Shared message broker and cache.
 - **Worker**: Background process for heavy lifting (e.g. syncing with Riot API).
+- **AI Service**: Integrated LLM connector (Google Gemini) for dynamic content generation.
 
 ---
 
@@ -91,12 +93,19 @@ This project uses a microservices-inspired architecture:
 
 The easiest way to run the application is using **Docker Compose**, which starts both the backend and frontend services automatically.
 
-### 1. Build and Run
+### 1. Configuration (Optional)
+To enable Real AI features, creaet a `.env` file in `backend/.env`:
+```env
+GEMINI_API_KEY=your_google_api_key_here
+```
+*(If skipped, the chat will function in "Mock Mode" with simulated responses).*
+
+### 2. Build and Run
 ```bash
 docker compose up --build
 ```
 
-### 2. Access Services
+### 3. Access Services
 - **Frontend**: [http://localhost:5173](http://localhost:5173)
 - **Backend API Docs**: [http://localhost:8000/docs](http://localhost:8000/docs)
 
@@ -220,6 +229,7 @@ Base URL: `/api/v1/champions`
 | **PUT** | `/champions/{id}` | Update an existing champion | **Auth Required** |
 | **DELETE** | `/champions/{id}` | Delete a champion | **Auth Required** |
 | **POST** | `/champions/reset` | Reset database to initial CSV state | **Auth Required** |
+| **POST** | `/chat/` | Chat with a Champion (AI/Mock) | Public |
 
 ---
 **Note**: LeagueStats is a fan-made project and isn't endorsed by Riot Games.

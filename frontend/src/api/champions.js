@@ -105,3 +105,16 @@ export async function getChampionStats() {
     return { total: 0, avgWinRate: 0 };
   }
 }
+
+export async function chatWithChampion(championName, message) {
+  try {
+    const res = await axios.post(`${API_URL}chat/`, {
+      champion: championName,
+      message: message
+    });
+    return res.data;
+  } catch (err) {
+    console.error("Chat failed:", err);
+    throw err;
+  }
+}

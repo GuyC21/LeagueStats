@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { getChampionById } from "../api/champions";
 import { getChampionSkins, getRiotName } from "../api/riot";
-import { EditChampionModal } from "../components";
+import { EditChampionModal, ChatSection } from "../components";
 
 function ChampionDetail() {
   const { id } = useParams();
@@ -119,6 +119,10 @@ function ChampionDetail() {
             </div>
           ))}
         </div>
+      </div>
+
+      <div className="container">
+        <ChatSection championName={champ.name} />
       </div>
     
        {isEditOpen && (
