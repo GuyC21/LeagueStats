@@ -1,6 +1,33 @@
 import axios from "axios";
 
-const API_URL = "http://127.0.0.1:8000/api/v1/champions/";
+const API_URL = "http://localhost:8000/api/v1/"; // Updated to base API URL
+
+// Helper to get auth header
+function getAuthHeader() {
+  const token = localStorage.getItem("token");
+  return token ? { Authorization: `Bearer ${token}` } : {};
+}
+
+export async function login(username, password) {
+  const formData = new URLSearchParams();
+  formData.append("username", username);
+  formData.append("password", password);
+
+  try {
+    const res = await axios.post(`${API_URL}login/access-token`, formData);
+    if (res.data.access_token) {
+      localStorage.setItem("token", res.data.access_token);
+    }
+    return res.data;
+  } catch (err) {
+    console.error("Login failed:", err);
+    throw err;
+  }
+}
+
+export function logout() {
+  localStorage.removeItem("token");
+}
 
 export async function getAllChampions(role, offset = 0, limit = 50) {
   const params = { offset, limit };
@@ -9,7 +36,7 @@ export async function getAllChampions(role, offset = 0, limit = 50) {
   }
   
   try {
-    const res = await axios.get(API_URL, { params });
+    const res = await axios.get(`${API_URL}champions/`, { params });
     return res.data;
   } catch (err) {
     console.error("Error fetching champions:", err);
@@ -19,7 +46,9 @@ export async function getAllChampions(role, offset = 0, limit = 50) {
 
 export async function createChampion(championData) {
   try {
-    const res = await axios.post(API_URL, championData);
+    const res = await axios.post(`${API_URL}champions/`, championData, {
+      headers: getAuthHeader()
+    });
     return res.data;
   } catch (err) {
     console.error("Error creating champion:", err);
@@ -29,7 +58,9 @@ export async function createChampion(championData) {
 
 export async function updateChampion(id, championData) {
   try {
-    const res = await axios.put(`${API_URL}${id}`, championData);
+    const res = await axios.put(`${API_URL}champions/${id}`, championData, {
+      headers: getAuthHeader()
+    });
     return res.data;
   } catch (err) {
     console.error("Error updating champion:", err);
@@ -39,7 +70,7 @@ export async function updateChampion(id, championData) {
 
 export async function getChampionById(id) {
   try {
-    const res = await axios.get(`${API_URL}${id}`);
+    const res = await axios.get(`${API_URL}champions/${id}`);
     return res.data;
   } catch (err) {
     console.error("Error fetching champion detail:", err);
@@ -49,7 +80,9 @@ export async function getChampionById(id) {
 
 export async function resetDatabase() {
   try {
-    const res = await axios.post(`${API_URL}reset`);
+    const res = await axios.post(`${API_URL}champions/reset`, {}, {
+      headers: getAuthHeader()
+    });
     return res.data;
   } catch (err) {
     console.error("Error resetting database:", err);
@@ -60,7 +93,7 @@ export async function resetDatabase() {
 export async function getChampionStats() {
   try {
     // Fetch all for stats calculation
-    const res = await axios.get(API_URL, { params: { limit: 1000 } });
+    const res = await axios.get(`${API_URL}champions/`, { params: { limit: 1000 } });
     const champions = res.data;
     const total = champions.length;
     const avgWinRate = total > 0 
