@@ -105,11 +105,13 @@ export function EditChampionModal({ champion, onClose, onChampionUpdated }) {
 const overlayStyle = {
   position: "fixed", top: 0, left: 0, right: 0, bottom: 0,
   backgroundColor: "rgba(0,0,0,0.7)", zIndex: 1000,
-  display: "flex", alignItems: "center", justifyContent: "center"
+  display: "flex", alignItems: "center", justifyContent: "center",
+  padding: "20px", boxSizing: "border-box"
 };
 const contentStyle = {
   backgroundColor: "#1e1e20", padding: "25px", borderRadius: "10px",
-  width: "400px", color: "white", border: "1px solid #333"
+  width: "min(400px, 100%)", maxHeight: "90vh", overflowY: "auto",
+  color: "white", border: "1px solid #333"
 };
 const formStyle = { display: "flex", flexDirection: "column", gap: "15px" };
 const submitBtnStyle = {

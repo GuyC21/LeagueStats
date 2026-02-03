@@ -25,7 +25,7 @@ const Navbar = () => {
       <Link to="/" style={{ textDecoration: "none" }}>
         <h1>⚡ LeagueStats.gg</h1>
       </Link>
-      <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
+      <div className="navbar-actions">
         {isLoggedIn ? (
           <>
             <button 

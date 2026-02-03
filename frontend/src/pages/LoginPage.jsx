@@ -21,7 +21,7 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="container" style={{ maxWidth: "400px", marginTop: "50px" }}>
+    <div className="container" style={{ maxWidth: "min(400px, 100%)", marginTop: "50px", padding: "0 15px" }}>
       <h2>Login</h2>
       <form onSubmit={handleLogin} style={{ display: "flex", flexDirection: "column", gap: "15px" }}>
         <div>

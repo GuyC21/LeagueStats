@@ -164,9 +164,8 @@ const styles = {
     position: "fixed",
     bottom: "20px",
     left: "20px",
-    width: "380px", // Standard chat widget width
-    height: "600px",
-    maxHeight: "80vh",
+    width: "min(380px, calc(100vw - 40px))", // Responsive: max 380px or screen width minus padding
+    height: "min(600px, 80vh)",
     backgroundColor: "#1e1e20",
     borderRadius: "16px",
     boxShadow: "0 10px 40px rgba(0,0,0,0.5)",
