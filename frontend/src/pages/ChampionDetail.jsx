@@ -24,19 +24,28 @@ function ChampionDetail() {
     loadData();
   }, [id]);
 
-  if (!champ) return <div className="container">Loading...</div>;
+  // Dynamic Background: Set body background to current champion splash
+  useEffect(() => {
+    if (champ) {
+      const riotName = getRiotName(champ.name);
+      document.body.style.backgroundImage = `
+        linear-gradient(to bottom, rgba(12, 12, 14, 0.6), rgba(12, 12, 14, 0.95)),
+        url('https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${riotName}_0.jpg')
+      `;
+    }
+    
+    // Cleanup: Revert to default Aurelion Sol background (from App.css)
+    return () => {
+      document.body.style.backgroundImage = "";
+    };
+  }, [champ]);
+
+  if (!champ) return <div className="container" style={{paddingTop: "100px", textAlign: "center"}}>Loading Champion Data...</div>;
 
   return (
     <div>
       {/* Hero Header */}
       <div className="hero">
-        <img
-          src={`https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${getRiotName(
-            champ.name
-          )}_0.jpg`}
-          className="hero-bg"
-          alt="bg"
-        />
         <div className="hero-content">
           <img src={champ.image_url} className="hero-avatar" alt="avatar" />
           <div className="champ-title">

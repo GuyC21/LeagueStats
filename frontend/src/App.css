@@ -19,19 +19,27 @@
 }
 
 body {
-  background-color: var(--bg-dark);
+  /* Cosmic Background (Aurelion Sol - The Star Forger) */
+  background: 
+    linear-gradient(to bottom, rgba(12, 12, 14, 0.6), rgba(12, 12, 14, 0.95)),
+    url('https://ddragon.leagueoflegends.com/cdn/img/champion/splash/AurelionSol_0.jpg');
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center center;
   color: var(--text-main);
   font-family: "Roboto", sans-serif;
   margin: 0;
   padding: 0;
   width: 100vw;
   overflow-x: hidden;
+  min-height: 100vh;
 }
 
 /* Navbar */
 .navbar {
-  background: var(--bg-panel);
-  border-bottom: 1px solid var(--border);
+  background: rgba(28, 28, 31, 0.85); /* Semi-transparent */
+  backdrop-filter: blur(12px); /* Glass effect */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   padding: 15px 40px;
   display: flex;
   align-items: center;
@@ -39,20 +47,27 @@ body {
   position: sticky;
   top: 0;
   z-index: 100;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
 }
 .navbar h1 {
   margin: 0;
   font-size: 1.5rem;
   color: var(--accent);
   cursor: pointer;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
 }
 .search-bar {
-  background: #000;
-  border: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   color: white;
   padding: 10px 15px;
   border-radius: 4px;
   width: 300px;
+  transition: border-color 0.2s;
+}
+.search-bar:focus {
+  border-color: var(--accent);
+  outline: none;
 }
 
 /* Home Page */
@@ -67,42 +82,54 @@ body {
   margin-bottom: 20px;
 }
 .role-btn {
-  background: var(--bg-panel);
-  border: 1px solid var(--border);
+  background: rgba(44, 44, 47, 0.7);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
   color: var(--text-muted);
   padding: 10px 20px;
   cursor: pointer;
   border-radius: 4px;
   font-weight: bold;
+  transition: all 0.2s;
+}
+.role-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
 }
 .role-btn.active {
   background: var(--accent);
   color: white;
   border-color: var(--accent);
+  box-shadow: 0 0 15px rgba(83, 131, 232, 0.4); /* Glow effect */
 }
 
 /* Table */
 .stats-table {
   width: 100%;
   border-collapse: collapse;
-  background: var(--bg-panel);
+  background: rgba(28, 28, 31, 0.7); /* Glass */
+  backdrop-filter: blur(10px);
   border-radius: 8px;
   overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
 }
 .stats-table th {
-  background: #252528;
+  background: rgba(37, 37, 40, 0.9);
   text-align: left;
   padding: 15px;
   color: var(--text-muted);
   font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 .stats-table td {
   padding: 12px 15px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   vertical-align: middle;
 }
 .stats-table tr:hover {
-  background: #2c2c2f;
+  background: rgba(255, 255, 255, 0.05);
   cursor: pointer;
 }
 .champ-cell {
@@ -116,6 +143,7 @@ body {
   height: 40px;
   border-radius: 4px;
   object-fit: cover;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
 }
 .tier-badge {
   background: #31313c;
@@ -131,13 +159,14 @@ body {
   position: relative;
   height: 400px;
   overflow: hidden;
+  /* box-shadow removed as per user request to clean up background */
 }
 .hero-bg {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.5;
-  mask-image: linear-gradient(to bottom, black, transparent);
+  opacity: 0.6; /* Slightly brighter hero */
+  mask-image: linear-gradient(to bottom, black 50%, transparent);
 }
 .hero-content {
   position: absolute;
@@ -165,6 +194,7 @@ body {
   background: rgba(0, 0, 0, 0.6);
   padding: 5px 10px;
   border-radius: 4px;
+  backdrop-filter: blur(4px);
 }
 
 .detail-grid {
@@ -176,10 +206,12 @@ body {
   z-index: 2;
 }
 .card {
-  background: var(--bg-panel);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 20px;
+  background: rgba(28, 28, 31, 0.8); /* Glass Cards */
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 }
 .stat-row {
   display: flex;
@@ -650,14 +682,22 @@ body {
 }
 
 .stat-card {
-  background-color: #1e1e20;
+  background-color: rgba(30, 30, 32, 0.6); /* Glass */
+  backdrop-filter: blur(8px);
   padding: 20px;
   border-radius: 8px;
   min-width: 150px;
   text-align: center;
-  border: 1px solid #333;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
   flex: 1;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 20px rgba(0,0,0,0.3);
+  background-color: rgba(40, 40, 44, 0.8);
 }
 
 .stat-card h3 {

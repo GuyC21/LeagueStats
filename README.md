@@ -26,6 +26,7 @@ Designed to demonstrate advanced software architecture patterns, including Servi
 
 - **RESTful API**: Fully compliant REST endpoints for CRUD operations on League of Legends champions.
 - **Modern Frontend**: React-based UI with a **Live Stats Dashboard** (Win Rates, Ban Rates, Top Meta Picks).
+- **Mobile Responsive**: Fully adaptive design that works seamlessly on desktop, tablet, and mobile devices.
 - **Secure Access**: JWT-based authentication with **Role-Based Access Control (RBAC)** for admin actions.
 - **Modular Architecture**: Service-Oriented design using Routers, Controllers, Schemas, and SQLModel.
 - **Database**: SQLite for development (seeded from CSV data).
