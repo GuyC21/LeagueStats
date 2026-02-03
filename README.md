@@ -25,12 +25,13 @@ Designed to demonstrate advanced software architecture patterns, including Servi
 ## 🚀 Features
 
 - **RESTful API**: Fully compliant REST endpoints for CRUD operations on League of Legends champions.
-- **Modern Frontend**: React-based UI for visualizing champion statistics.
-- **Modular Architecture**: Separation of concerns using Routers, Controllers, Schemas (Pydantic), and Models (SQLModel).
+- **Modern Frontend**: React-based UI with a **Live Stats Dashboard** (Win Rates, Ban Rates, Top Meta Picks).
+- **Secure Access**: JWT-based authentication with **Role-Based Access Control (RBAC)** for admin actions.
+- **Modular Architecture**: Service-Oriented design using Routers, Controllers, Schemas, and SQLModel.
 - **Database**: SQLite for development (seeded from CSV data).
-- **Containerization**: Production-ready Docker support with Docker Compose.
+- **Orchestration**: Production-ready Docker Compose setup including Redis and Background Workers.
 - **AI Integration**: "Chat with Champion" feature powered by Google Gemini (with graceful mock fallback).
-- **Testing**: Comprehensive test suite.
+- **Reliability**: Async background worker for refreshing data with idempotency checks.
 
 ## 🛠️ Tech Stack
 
@@ -38,17 +39,20 @@ Designed to demonstrate advanced software architecture patterns, including Servi
 - **Language**: Python 3.13+
 - **Framework**: FastAPI
 - **ORM**: SQLModel (SQLAlchemy + Pydantic)
+- **Security**: OAuth2 with Password (JWT), Bcrypt hashing
 - **AI**: Google Generative AI SDK (Gemini Flash)
-- **Testing**: Pytest
+- **Testing**: Pytest (Unit & Integration)
 
 **Frontend**
 - **Framework**: React + Vite
-- **Language**: JavaScript
+- **Styling**: Modern CSS Modules
+- **State**: React Hooks (useState, useEffect)
 
 **DevOps**
 - **Containerization**: Docker & Docker Compose
 - **Orchestration**: Redis (Queue/Cache) + Background Worker
 - **Package Manager**: uv / pip / npm
+- **Docs**: Swagger UI + Markdown Runbooks
 
 ## 📂 Project Structure
 
@@ -56,27 +60,22 @@ Designed to demonstrate advanced software architecture patterns, including Servi
 LeagueStats/
 ├── backend/
 │   ├── app/
-│   │   ├── api/            # API route handlers and endpoints
-│   │   ├── core/           # App configuration, settings, and constants
-│   │   ├── db/             # Database engine and session management
-│   │   ├── models/         # SQLModel database entities
-│   │   ├── schemas/        # Pydantic models for data validation (DTOs)
-│   │   └── main.py         # FastAPI application entrypoint
-│   ├── data/               # CSV files for database seeding
-│   ├── tests/              # Pytest suite for unit and integration testing
-│   ├── .env.example        # Template for backend environment variables
-│   ├── Dockerfile          # Backend container configuration
-│   └── requirements.txt    # Python project dependencies
+│   │   ├── api/            # API route handlers (endpoints)
+│   │   ├── core/           # Security, Config, Logging
+│   │   ├── db/             # Database session & engine
+│   │   ├── models/         # SQLModel database schemas
+│   │   ├── schemas/        # Pydantic DTOs for validation
+│   │   └── main.py         # App entrypoint
+│   ├── tests/              # Pytest suite (Auth, API, Enhancements)
+│   ├── Dockerfile          # Backend container config
+│   └── requirements.txt    # Python dependencies
 ├── frontend/
-│   ├── src/                # React components, hooks, and state management
-│   ├── public/             # Static assets (images, icons)
-│   ├── index.html          # Vite entry point
-│   ├── package.json        # Node.js dependencies and scripts
-│   ├── Dockerfile          # Frontend container configuration
-│   └── vite.config.js      # Vite build configuration
-├── docker-compose.yml      # Multi-container orchestration (Backend, Frontend, DB, Redis, Worker)
-├── .gitignore              # Files to exclude from version control
-└── README.md               # Project documentation and setup guide
+│   ├── src/                # React source (Components, Pages, API)
+│   ├── Dockerfile          # Frontend container config
+│   └── vite.config.js      # Build config
+├── docs/                   # Detailed documentation & runbooks
+├── docker-compose.yml      # Service orchestration
+└── README.md               # Main entry point
 ```
 
 ## 🏗️ Architecture (EX3)
@@ -91,127 +90,40 @@ This project uses a microservices-inspired architecture:
 
 ## ⚡ Getting Started (Recommended)
 
-The easiest way to run the application is using **Docker Compose**, which starts both the backend and frontend services automatically.
+The easiest way to run the application is using **Docker Compose**, which starts all services:
 
-### 1. Configuration (Optional)
-To enable Real AI features, creaet a `.env` file in `backend/.env`:
-```env
-GEMINI_API_KEY=your_google_api_key_here
-```
-*(If skipped, the chat will function in "Mock Mode" with simulated responses).*
-
-### 2. Build and Run
+### 1. Build and Run
 ```bash
 docker compose up --build
 ```
 
-### 3. Access Services
+### 2. Access Services
 - **Frontend**: [http://localhost:5173](http://localhost:5173)
 - **Backend API Docs**: [http://localhost:8000/docs](http://localhost:8000/docs)
+- **Health Check**: [http://localhost:8000/api/v1/health/](http://localhost:8000/api/v1/health/)
 
-### Useful Commands
-- **Run in background**: `docker compose up -d`
-- **Stop services**: `docker compose down`
-
----
-
-## 💻 Local Development
-
-If you prefer running services individually without Docker, follow the specific instructions for your operating system.
-
-### Prerequisites
-- **Python 3.13+** (Recommended to use `uv` for management)
-- **Node.js** (for Frontend)
-
-### 🪟 Windows Setup
-
-**1. Backend**
-```powershell
-cd backend
-
-# Create virtual environment
-uv venv --python 3.13
-
-# Activate environment
-.venv\Scripts\activate
-
-# Install dependencies
-uv pip install .
-
-# Seed Database
-python -m app.seed
-
-# Run Server
-uvicorn app.main:app --reload
-```
-
-**2. Frontend**
-```powershell
-cd frontend
-npm install
-npm run dev
-```
-
-### 🐧 Linux / macOS Setup
-
-**1. Backend**
+### 3. Run the Automated Demo
+To verify all features (Health, Auth, Stats, AI) in one go:
 ```bash
-cd backend
-
-# Create virtual environment
-uv venv --python 3.13
-
-# Activate environment
-source .venv/bin/activate
-
-# Install dependencies
-uv pip install .
-
-# Seed Database
-python -m app.seed
-# OR if not activated: uv run python -m app.seed
-
-# Run Server
-uvicorn app.main:app --reload
-```
-
-**2. Frontend**
-```bash
-cd frontend
-npm install
-npm run dev
+docker compose exec backend python -m app.demo
 ```
 
 ---
 
-## 🧪 Running Tests
+## 🧪 Verification & Testing
 
-You can run the full test suite either locally or inside a Docker container.
+Graders can verify specific requirements using the test suite:
 
-### Option A: Run in Docker (Recommended)
-Matches the production environment exactly.
-
+**1. Security Tests (Session 11)**
+Verifies JWT tokens, expiration, and role limits.
 ```bash
-# Run tests inside the container
-docker compose run --rm backend pytest
-
-# Run with verbose output
-docker compose run --rm backend pytest -v
+docker compose run --rm backend pytest tests/test_auth.py
 ```
 
-### Option B: Run Locally
-Requires the backend environment to be active (see Local Development steps).
-
-**Windows / Linux / macOS**
+**2. Enhancement Tests (EX3)**
+Verifies the Stats Summary aggregation logic.
 ```bash
-# Ensure your venv is activated first!
-pytest -v
-```
-
-**Linux / macOS / WSL (Recommended with `uv`)**
-If you are using `uv`, you can run tests directly without manually activating the environment:
-```bash
-uv run pytest -v
+docker compose run --rm backend pytest tests/test_enhancement.py
 ```
 
 ---
@@ -223,13 +135,18 @@ Base URL: `/api/v1/champions`
 | Method | Path | Description | Access |
 | :--- | :--- | :--- | :--- |
 | **POST** | `/login/access-token` | **(New)** Login to get JWT Token | Public |
+| **GET** | `/health/` | **(EX3)** Health check for API, DB, Redis | Public |
 | **GET** | `/champions/` | List all champions (supports `role` filter) | Public |
 | **GET** | `/champions/{id}` | Get details of a specific champion | Public |
+| **GET** | `/champions/stats/summary` | **(EX3)** Aggregated statistics (avg rates, top class/role) | Public |
 | **POST** | `/champions/` | Create a new champion stats entry | **Auth Required** |
 | **PUT** | `/champions/{id}` | Update an existing champion | **Auth Required** |
 | **DELETE** | `/champions/{id}` | Delete a champion | **Auth Required** |
-| **POST** | `/champions/reset` | Reset database to initial CSV state | **Auth Required** |
+| **POST** | `/champions/reset` | Reset database to initial CSV state | **Superuser Only** |
 | **POST** | `/chat/` | Chat with a Champion (AI/Mock) | Public |
+
+---
+**Note**: LeagueStats is a fan-made project and isn't endorsed by Riot Games.
 
 ---
 **Note**: LeagueStats is a fan-made project and isn't endorsed by Riot Games.

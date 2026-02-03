@@ -92,17 +92,27 @@ export async function resetDatabase() {
 
 export async function getChampionStats() {
   try {
-    // Fetch all for stats calculation
-    const res = await axios.get(`${API_URL}champions/`, { params: { limit: 1000 } });
-    const champions = res.data;
-    const total = champions.length;
-    const avgWinRate = total > 0 
-      ? (champions.reduce((acc, c) => acc + c.win_rate, 0) / total).toFixed(1) 
-      : 0;
-    return { total, avgWinRate };
+    const res = await axios.get(`${API_URL}champions/stats/summary`);
+    
+    // Map backend keys to frontend expected keys (camelCase matches, just need to ensure consistency)
+    return {
+      total: res.data.total_champions,
+      avgWinRate: res.data.avg_win_rate,
+      avgPickRate: res.data.avg_pick_rate,
+      avgBanRate: res.data.avg_ban_rate,
+      topClass: res.data.top_class,
+      topRole: res.data.top_role
+    };
   } catch (err) {
     console.error("Error fetching stats:", err);
-    return { total: 0, avgWinRate: 0 };
+    return { 
+      total: 0, 
+      avgWinRate: 0,
+      avgPickRate: 0,
+      avgBanRate: 0,
+      topClass: "N/A",
+      topRole: "N/A"
+    };
   }
 }
 

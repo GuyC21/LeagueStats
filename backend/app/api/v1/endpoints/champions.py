@@ -91,3 +91,15 @@ def delete_champion(
         raise HTTPException(status_code=404, detail="Champion not found")
     crud_champion.delete_champion(session=session, db_champion=db_champion)
     return {"ok": True}
+
+
+@router.get("/stats/summary")
+def get_stats_summary(session: Session = Depends(get_session)):
+    """
+    Enhancement: Get aggregated statistics across all champions.
+    Returns average win/pick/ban rates and top class/role.
+    """
+    from app.schemas.stats import ChampionStatsSummary
+    
+    summary_data = crud_champion.get_champion_stats_summary(session=session)
+    return ChampionStatsSummary(**summary_data)

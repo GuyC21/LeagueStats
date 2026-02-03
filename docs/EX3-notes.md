@@ -66,3 +66,48 @@ docker compose exec worker python -m scripts.refresh
     - Users/Graders do not *need* a key to test the app (Mock works).
     - To enable Real AI, simply add the key to the environment variables.
 
+## New Endpoints (EX3 Additions)
+
+### Health Check (`GET /api/v1/health`)
+- **Purpose**: Verify API and dependencies are operational.
+- **Response**:
+    ```json
+    {
+      "status": "healthy",
+      "database": "healthy",
+      "redis": "healthy",
+      "version": "1.0"
+    }
+    ```
+- **Use Case**: CI/CD pipelines, monitoring, grader verification.
+
+### Stats Summary (`GET /api/v1/champions/stats/summary`)
+- **Purpose**: Enhancement feature - Aggregated analytics across all champions.
+- **Response**:
+    ```json
+    {
+      "total_champions": 169,
+      "avg_win_rate": 50.2,
+      "avg_pick_rate": 8.5,
+      "avg_ban_rate": 12.3,
+      "top_class": "Fighter",
+      "top_class_count": 45,
+      "top_role": "MID",
+      "top_role_count": 38
+    }
+    ```
+- **Implementation**: Follows clean architecture (Schema → CRUD → Endpoint).
+
+## Demo Script
+To showcase the project to graders:
+```bash
+docker compose exec backend python -m app.demo
+```
+This script:
+1. Verifies API health.
+2. Authenticates as admin.
+3. Fetches champion data.
+4. Displays the Stats Summary enhancement.
+5. Tests the AI Chat microservice.
+6. Provides links to Swagger UI and Frontend.
+
