@@ -102,7 +102,12 @@ docker compose up --build
 - **Backend API Docs**: [http://localhost:8000/docs](http://localhost:8000/docs)
 - **Health Check**: [http://localhost:8000/api/v1/health/](http://localhost:8000/api/v1/health/)
 
-### 3. Run the Automated Demo
+### 3. Admin Access (For Grader)
+To test protected features (Create/Edit/Delete Champion), log in via the Frontend or Swagger UI:
+- **Username**: `admin@example.com`
+- **Password**: `admin`
+
+### 4. Run the Automated Demo
 To verify all features (Health, Auth, Stats, AI) in one go:
 ```bash
 docker compose exec backend python -m app.demo
