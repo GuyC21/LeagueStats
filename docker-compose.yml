@@ -33,12 +33,6 @@ services:
   worker:
     build: ./backend
     command: ["python", "-m", "watchfiles", "python -m scripts.refresh", "/app"] 
-    # For now, we utilize watchfiles or just sleep if script doesn't exist yet. 
-    # Since refresh.py is missing, let's use a dummy keep-alive to prevent crash loop.
-    # command: ["tail", "-f", "/dev/null"] 
-    # Actually, user wants us to implement refresh.py in Phase 2. 
-    # Let's use a safe placeholder that prints checks.
-    # command: ["sh", "-c", "while true; do echo 'Worker waiting...'; sleep 10; done"]
     volumes:
       - ./backend:/app
     environment:
