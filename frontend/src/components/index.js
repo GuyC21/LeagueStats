@@ -6,4 +6,4 @@ export { ChampionTable } from './ChampionTable';
 export { DashboardStats } from './DashboardStats';
 export { AddChampionModal } from './AddChampionModal';
 export { EditChampionModal } from './EditChampionModal';
-
+export { default as ChatSection } from './ChatSection';

@@ -5,8 +5,13 @@ services:
       - "8000:8000"
     volumes:
       - ./backend:/app
+    env_file:
+      - ./backend/.env
     environment:
       - DATABASE_URL=sqlite:///./data/database.db
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      - redis
 
   frontend:
     build: ./frontend
@@ -17,3 +22,25 @@ services:
       - /app/node_modules
     depends_on:
       - backend
+
+  redis:
+    image: redis:alpine
+    ports:
+      - "6380:6379"
+    volumes:
+        - redis_data:/data
+
+  worker:
+    build: ./backend
+    command: ["python", "-m", "watchfiles", "python -m scripts.refresh", "/app"] 
+    volumes:
+      - ./backend:/app
+    environment:
+        - DATABASE_URL=sqlite:///./data/database.db
+        - REDIS_URL=redis://redis:6379
+    depends_on:
+      - backend
+      - redis
+
+volumes:
+  redis_data:

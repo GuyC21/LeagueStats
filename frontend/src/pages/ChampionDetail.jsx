@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { getChampionById } from "../api/champions";
 import { getChampionSkins, getRiotName } from "../api/riot";
-import { EditChampionModal } from "../components";
+import { EditChampionModal, ChatSection } from "../components";
 
 function ChampionDetail() {
   const { id } = useParams();
@@ -11,6 +11,7 @@ function ChampionDetail() {
   const [isEditOpen, setIsEditOpen] = useState(false);
 
   useEffect(() => {
+    setChamp(null); // Force reset to show loading state and unmount children
     const loadData = async () => {
       // 1. Fetch our DB stats
       const championData = await getChampionById(id);
@@ -23,21 +24,35 @@ function ChampionDetail() {
     loadData();
   }, [id]);
 
-  if (!champ) return <div className="container">Loading...</div>;
+  // Dynamic Background: Set body background to current champion splash
+  useEffect(() => {
+    if (champ) {
+      const riotName = getRiotName(champ.name);
+      document.body.style.backgroundImage = `
+        linear-gradient(to bottom, rgba(12, 12, 14, 0.6), rgba(12, 12, 14, 0.95)),
+        url('https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${riotName}_0.jpg')
+      `;
+    }
+    
+    // Cleanup: Revert to default Aurelion Sol background (from App.css)
+    return () => {
+      document.body.style.backgroundImage = "";
+    };
+  }, [champ]);
+
+  if (!champ) return <div className="container" style={{paddingTop: "100px", textAlign: "center"}}>Loading Champion Data...</div>;
 
   return (
-    <div>
-      {/* Hero Header */}
-      <div className="hero">
-        <img
-          src={`https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${getRiotName(
-            champ.name
-          )}_0.jpg`}
-          className="hero-bg"
-          alt="bg"
-        />
-        <div className="hero-content">
-          <img src={champ.image_url} className="hero-avatar" alt="avatar" />
+    <div style={{ paddingTop: "40px" }}>
+      <div className="container">
+        {/* Champion Header (Moved inside container) */}
+        <div style={{ display: "flex", alignItems: "center", gap: "25px", marginBottom: "30px" }}>
+          <img 
+            src={champ.image_url} 
+            className="hero-avatar" 
+            alt="avatar" 
+            style={{ width: "100px", height: "100px", border: "3px solid #111" }} 
+          />
           <div className="champ-title">
             <h1>{champ.name}</h1>
             <span>
@@ -45,9 +60,8 @@ function ChampionDetail() {
             </span>
           </div>
         </div>
-      </div>
 
-      <div className="container detail-grid">
+        <div className="detail-grid">
         {/* Left Col: Stats */}
         <div className="card">
           <h2>📊 Season Stats</h2>
@@ -99,6 +113,7 @@ function ChampionDetail() {
           </button>
         </div>
       </div>
+      </div>
 
       {/* Skins Section */}
       <div className="container">
@@ -119,6 +134,10 @@ function ChampionDetail() {
             </div>
           ))}
         </div>
+      </div>
+
+      <div className="container">
+        <ChatSection key={champ.name} championName={champ.name} />
       </div>
     
        {isEditOpen && (

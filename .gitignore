@@ -9,3 +9,4 @@ build/
 dist/
 bdist.win-amd64
 .env
+*.env

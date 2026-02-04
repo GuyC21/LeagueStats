@@ -3,7 +3,9 @@ import logging
 import os
 from sqlmodel import Session, select
 from app.db.session import engine, create_db_and_tables
+from app.models.user import User
 from app.models.champion import Champion
+from app.core.security import get_password_hash
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -32,6 +34,20 @@ def seed_db():
     create_db_and_tables()
 
     with Session(engine) as session:
+        # 1. Create Default Superuser if not exists
+        user = session.exec(select(User).where(User.email == "admin@example.com")).first()
+        if not user:
+            user = User(
+                email="admin@example.com",
+                hashed_password=get_password_hash("admin"),
+                is_superuser=True,
+            )
+            session.add(user)
+            session.commit()
+            logger.info("Created default superuser: admin@example.com / admin")
+        else:
+            logger.info("Superuser already exists.")
+
         logger.info(f"Checking for new champions from {CSV_FILE_PATH}...")
 
         if not os.path.exists(CSV_FILE_PATH):
