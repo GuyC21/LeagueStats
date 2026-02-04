@@ -153,6 +153,4 @@ Base URL: `/api/v1/champions`
 
 ---
 **Note**: LeagueStats is a fan-made project and isn't endorsed by Riot Games.
-
 ---
-**Note**: LeagueStats is a fan-made project and isn't endorsed by Riot Games.
