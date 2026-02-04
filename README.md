@@ -1,6 +1,6 @@
 # ⚡ LeagueStats.gg
 
-A lightweight champion statistics interface for League of Legends.
+A champion statistics interface for League of Legends.
 
 ## 🚀 How to Run
 
@@ -79,7 +79,7 @@ LeagueStats/
 └── README.md               # Main entry point
 ```
 
-## 🏗️ Architecture (EX3)
+## 🏗️ Architectur
 This project uses a microservices-inspired architecture:
 - **Backend**: FastAPI app serving REST endpoints.
 - **Frontend**: React SPA consuming the API.
@@ -120,13 +120,13 @@ docker compose exec backend python -m app.demo
 
 Graders can verify specific requirements using the test suite:
 
-**1. Security Tests (Session 11)**
+**1. Security Tests**
 Verifies JWT tokens, expiration, and role limits.
 ```bash
 docker compose run --rm backend pytest tests/test_auth.py
 ```
 
-**2. Enhancement Tests (EX3)**
+**2. Enhancement Tests**
 Verifies the Stats Summary aggregation logic.
 ```bash
 docker compose run --rm backend pytest tests/test_enhancement.py
@@ -141,10 +141,10 @@ Base URL: `/api/v1/champions`
 | Method | Path | Description | Access |
 | :--- | :--- | :--- | :--- |
 | **POST** | `/login/access-token` | **(New)** Login to get JWT Token | Public |
-| **GET** | `/health/` | **(EX3)** Health check for API, DB, Redis | Public |
+| **GET** | `/health/` | Health check for API, DB, Redis | Public |
 | **GET** | `/champions/` | List all champions (supports `role` filter) | Public |
 | **GET** | `/champions/{id}` | Get details of a specific champion | Public |
-| **GET** | `/champions/stats/summary` | **(EX3)** Aggregated statistics (avg rates, top class/role) | Public |
+| **GET** | `/champions/stats/summary` |  Aggregated statistics (avg rates, top class/role) | Public |
 | **POST** | `/champions/` | Create a new champion stats entry | **Auth Required** |
 | **PUT** | `/champions/{id}` | Update an existing champion | **Auth Required** |
 | **DELETE** | `/champions/{id}` | Delete a champion | **Auth Required** |
