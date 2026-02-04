@@ -201,7 +201,7 @@ body {
   display: grid;
   grid-template-columns: 2fr 1fr;
   gap: 30px;
-  margin-top: -50px;
+  /* margin-top removed to fix flow */
   position: relative;
   z-index: 2;
 }

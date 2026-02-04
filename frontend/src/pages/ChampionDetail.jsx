@@ -43,11 +43,16 @@ function ChampionDetail() {
   if (!champ) return <div className="container" style={{paddingTop: "100px", textAlign: "center"}}>Loading Champion Data...</div>;
 
   return (
-    <div>
-      {/* Hero Header */}
-      <div className="hero">
-        <div className="hero-content">
-          <img src={champ.image_url} className="hero-avatar" alt="avatar" />
+    <div style={{ paddingTop: "40px" }}>
+      <div className="container">
+        {/* Champion Header (Moved inside container) */}
+        <div style={{ display: "flex", alignItems: "center", gap: "25px", marginBottom: "30px" }}>
+          <img 
+            src={champ.image_url} 
+            className="hero-avatar" 
+            alt="avatar" 
+            style={{ width: "100px", height: "100px", border: "3px solid #111" }} 
+          />
           <div className="champ-title">
             <h1>{champ.name}</h1>
             <span>
@@ -55,9 +60,8 @@ function ChampionDetail() {
             </span>
           </div>
         </div>
-      </div>
 
-      <div className="container detail-grid">
+        <div className="detail-grid">
         {/* Left Col: Stats */}
         <div className="card">
           <h2>📊 Season Stats</h2>
@@ -108,6 +112,7 @@ function ChampionDetail() {
             Edit Champion
           </button>
         </div>
+      </div>
       </div>
 
       {/* Skins Section */}
