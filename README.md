@@ -79,7 +79,7 @@ LeagueStats/
 └── README.md               # Main entry point
 ```
 
-## 🏗️ Architecture (EX3)
+## 🏗️ Architectur
 This project uses a microservices-inspired architecture:
 - **Backend**: FastAPI app serving REST endpoints.
 - **Frontend**: React SPA consuming the API.
@@ -141,10 +141,10 @@ Base URL: `/api/v1/champions`
 | Method | Path | Description | Access |
 | :--- | :--- | :--- | :--- |
 | **POST** | `/login/access-token` | **(New)** Login to get JWT Token | Public |
-| **GET** | `/health/` | **(EX3)** Health check for API, DB, Redis | Public |
+| **GET** | `/health/` | Health check for API, DB, Redis | Public |
 | **GET** | `/champions/` | List all champions (supports `role` filter) | Public |
 | **GET** | `/champions/{id}` | Get details of a specific champion | Public |
-| **GET** | `/champions/stats/summary` | **(EX3)** Aggregated statistics (avg rates, top class/role) | Public |
+| **GET** | `/champions/stats/summary` |  Aggregated statistics (avg rates, top class/role) | Public |
 | **POST** | `/champions/` | Create a new champion stats entry | **Auth Required** |
 | **PUT** | `/champions/{id}` | Update an existing champion | **Auth Required** |
 | **DELETE** | `/champions/{id}` | Delete a champion | **Auth Required** |
