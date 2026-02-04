@@ -39,14 +39,23 @@ export function AddChampionModal({ onClose, onChampionAdded }) {
   };
 
   return (
-    <div className="modal-overlay" style={overlayStyle}>
-      <div className="modal-content" style={contentStyle}>
+    <div className="modal-overlay" onClick={(e) => {
+      if (e.target.className === "modal-overlay") onClose();
+    }}>
+      <div className="modal-content">
         <h2>Add New Champion</h2>
-        {error && <div style={{ color: "red", marginBottom: "10px" }}>{error}</div>}
-        <form onSubmit={handleSubmit} style={formStyle}>
+        {error && <div className="text-red" style={{ marginBottom: "15px" }}>{error}</div>}
+        
+        <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "15px" }}>
           <div className="form-group">
             <label>Name</label>
-            <input name="name" required value={formData.name} onChange={handleChange} placeholder="e.g. Yone" />
+            <input 
+              name="name" 
+              required 
+              value={formData.name} 
+              onChange={handleChange} 
+              placeholder="e.g. Yone" 
+            />
           </div>
           
           <div className="form-row">
@@ -89,36 +98,14 @@ export function AddChampionModal({ onClose, onChampionAdded }) {
             </div>
           </div>
 
-          <div style={{ display: "flex", gap: "10px", marginTop: "20px" }}>
-            <button type="submit" disabled={loading} style={submitBtnStyle}>
+          <div className="modal-actions">
+            <button type="submit" disabled={loading} className="btn-primary">
               {loading ? "Adding..." : "Add Champion"}
             </button>
-            <button type="button" onClick={onClose} style={cancelBtnStyle}>Cancel</button>
+            <button type="button" onClick={onClose} className="btn-secondary">Cancel</button>
           </div>
         </form>
       </div>
     </div>
   );
 }
-
-// Simple inline styles for speed
-const overlayStyle = {
-  position: "fixed", top: 0, left: 0, right: 0, bottom: 0,
-  backgroundColor: "rgba(0,0,0,0.7)", zIndex: 1000,
-  display: "flex", alignItems: "center", justifyContent: "center",
-  padding: "20px", boxSizing: "border-box"
-};
-const contentStyle = {
-  backgroundColor: "#1e1e20", padding: "25px", borderRadius: "10px",
-  width: "min(400px, 100%)", maxHeight: "90vh", overflowY: "auto",
-  color: "white", border: "1px solid #333"
-};
-const formStyle = { display: "flex", flexDirection: "column", gap: "15px" };
-const submitBtnStyle = {
-  padding: "10px", backgroundColor: "#007bff", color: "white", border: "none",
-  borderRadius: "5px", cursor: "pointer", flex: 1
-};
-const cancelBtnStyle = {
-  padding: "10px", backgroundColor: "#444", color: "white", border: "none",
-  borderRadius: "5px", cursor: "pointer", flex: 1
-};

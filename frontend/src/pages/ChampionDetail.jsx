@@ -40,6 +40,8 @@ function ChampionDetail() {
     };
   }, [champ]);
 
+  const isLoggedIn = !!localStorage.getItem("token");
+
   if (!champ) return <div className="container" style={{paddingTop: "100px", textAlign: "center"}}>Loading Champion Data...</div>;
 
   return (
@@ -61,7 +63,7 @@ function ChampionDetail() {
           </div>
         </div>
 
-        <div className="detail-grid">
+        <div className="detail-grid" style={{ gridTemplateColumns: isLoggedIn ? "2fr 1fr" : "1fr" }}>
         {/* Left Col: Stats */}
         <div className="card">
           <h2>📊 Season Stats</h2>
@@ -90,28 +92,30 @@ function ChampionDetail() {
         </div>
 
         {/* Right Col: Admin Actions */}
-        <div className="card">
-          <h3>⚙️ Management</h3>
-          <p style={{ color: "#888", fontSize: "0.9rem" }}>
-            Database ID: {champ.id} <br />
-            Score: {champ.score} <br />
-            Trend: {champ.trend}
-          </p>
-          <button
-            onClick={() => setIsEditOpen(true)}
-            style={{
-              width: "100%",
-              padding: "10px",
-              background: "#007bff",
-              color: "white",
-              border: "none",
-              borderRadius: "4px",
-              cursor: "pointer",
-            }}
-          >
-            Edit Champion
-          </button>
-        </div>
+        {isLoggedIn && (
+          <div className="card">
+            <h3>⚙️ Management</h3>
+            <p style={{ color: "#888", fontSize: "0.9rem" }}>
+              Database ID: {champ.id} <br />
+              Score: {champ.score} <br />
+              Trend: {champ.trend}
+            </p>
+            <button
+              onClick={() => setIsEditOpen(true)}
+              style={{
+                width: "100%",
+                padding: "10px",
+                background: "#007bff",
+                color: "white",
+                border: "none",
+                borderRadius: "4px",
+                cursor: "pointer",
+              }}
+            >
+              Edit Champion
+            </button>
+          </div>
+        )}
       </div>
       </div>
 
