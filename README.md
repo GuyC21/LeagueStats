@@ -120,13 +120,13 @@ docker compose exec backend python -m app.demo
 
 Graders can verify specific requirements using the test suite:
 
-**1. Security Tests (Session 11)**
+**1. Security Tests**
 Verifies JWT tokens, expiration, and role limits.
 ```bash
 docker compose run --rm backend pytest tests/test_auth.py
 ```
 
-**2. Enhancement Tests (EX3)**
+**2. Enhancement Tests**
 Verifies the Stats Summary aggregation logic.
 ```bash
 docker compose run --rm backend pytest tests/test_enhancement.py
