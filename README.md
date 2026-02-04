@@ -1,6 +1,6 @@
 # ⚡ LeagueStats.gg
 
-A lightweight champion statistics interface for League of Legends.
+A champion statistics interface for League of Legends.
 
 ## 🚀 How to Run
 
