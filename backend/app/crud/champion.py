@@ -81,8 +81,11 @@ def get_champion_stats_summary(session: Session) -> dict:
     top_class, top_class_count = class_counter.most_common(1)[0] if class_counter else ("N/A", 0)
     top_role, top_role_count = role_counter.most_common(1)[0] if role_counter else ("N/A", 0)
     
+    # Calculate unique champions count
+    unique_champion_names = {c.name for c in champions}
+
     return {
-        "total_champions": len(champions),
+        "total_champions": len(unique_champion_names),
         "avg_win_rate": round(avg_win_rate, 2),
         "avg_pick_rate": round(avg_pick_rate, 2),
         "avg_ban_rate": round(avg_ban_rate, 2),

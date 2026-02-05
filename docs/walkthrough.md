@@ -60,6 +60,7 @@ Certain actions (Create/Edit/Delete) are protected.
    - **Username**: `admin@example.com`
    - **Password**: `admin`
 3. Once logged in, you will see **"Edit"** and **"Delete"** icons appear in the table rows, and the **"+ Add Champion"** button becomes active.
+4. **Note**: For non-admin users, the "Management" panel is completely hidden, and the Statistics card automatically expands to fill the space for a better viewing experience.
 
 ### 3. "Chat with Champion" (Microservice)
 *Scroll to the bottom of the Home Page*
