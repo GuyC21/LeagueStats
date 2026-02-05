@@ -125,13 +125,13 @@ Graders can verify specific requirements using the test suite:
 docker compose run --rm backend pytest tests/test_api.py
 ```
 
-**1. Security Tests**
+**2. Security Tests**
 Verifies JWT tokens, expiration, and role limits.
 ```bash
 docker compose run --rm backend pytest tests/test_auth.py
 ```
 
-**2. Enhancement Tests**
+**3. Enhancement Tests**
 Verifies the Stats Summary aggregation logic.
 ```bash
 docker compose run --rm backend pytest tests/test_enhancement.py
