@@ -33,7 +33,7 @@ const LoginPage = () => {
               onChange={(e) => setUsername(e.target.value)}
               className="login-input"
               required
-              placeholder="admin@example.com"
+              placeholder="example@mail.com"
             />
           </div>
           <div>

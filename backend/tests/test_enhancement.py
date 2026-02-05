@@ -7,9 +7,9 @@ def test_get_stats_summary(client: TestClient, session: Session):
     """Test that the stats summary enhancement returns correct aggregated data"""
     # Create some dummy data
     champions = [
-        Champion(name="Champ1", role="TOP", class_name="Fighter", win_rate=50.0, pick_rate=10.0, ban_rate=5.0),
-        Champion(name="Champ2", role="MID", class_name="Mage", win_rate=60.0, pick_rate=20.0, ban_rate=15.0),
-        Champion(name="Champ3", role="MID", class_name="Mage", win_rate=40.0, pick_rate=15.0, ban_rate=10.0),
+        Champion(name="Champ1", role="TOP", champion_class="Fighter", tier="A", win_rate=50.0, pick_rate=10.0, ban_rate=5.0),
+        Champion(name="Champ2", role="MID", champion_class="Mage", tier="S", win_rate=60.0, pick_rate=20.0, ban_rate=15.0),
+        Champion(name="Champ3", role="MID", champion_class="Mage", tier="B", win_rate=40.0, pick_rate=15.0, ban_rate=10.0),
     ]
     for c in champions:
         session.add(c)
