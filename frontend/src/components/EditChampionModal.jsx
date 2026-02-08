@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { updateChampion } from "../api/champions";
+import { useToast } from "./Toast";
 
 export function EditChampionModal({ champion, onClose, onChampionUpdated }) {
+  const { showToast } = useToast();
   const [formData, setFormData] = useState({
     name: champion.name,
     champion_class: champion.champion_class,
@@ -21,10 +23,13 @@ export function EditChampionModal({ champion, onClose, onChampionUpdated }) {
     setError(null);
     try {
       await updateChampion(champion.id, formData);
+      showToast(`Champion ${formData.name} updated!`, "success");
       onChampionUpdated(); // Refresh parent
       onClose();
     } catch (err) {
-      setError("Failed to update champion.");
+      const errorMsg = "Failed to update champion.";
+      setError(errorMsg);
+      showToast(errorMsg, "error");
     } finally {
       setLoading(false);
     }

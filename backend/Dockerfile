@@ -11,7 +11,7 @@ RUN uv pip install --system .
 
 COPY data/ ./data/
 
-RUN python -m app.seed
+# Seed command will be run at runtime via docker-compose
 
 COPY tests/ ./tests/
 

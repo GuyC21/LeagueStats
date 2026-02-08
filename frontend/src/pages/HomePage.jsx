@@ -1,20 +1,22 @@
 import { useState } from "react";
-import { RoleFilter, ChampionTable, DashboardStats } from "../components";
+import { RoleFilter, ChampionTable, DashboardStats, useToast } from "../components";
 import { resetDatabase } from "../api/champions";
 
 function HomePage() {
   const [role, setRole] = useState("ALL");
   const [resetting, setResetting] = useState(false);
+  const { showToast } = useToast();
 
   const handleReset = async () => {
     if (window.confirm("Are you sure you want to reset the database? This will delete all changes.")) {
       setResetting(true);
       try {
         await resetDatabase();
-        window.location.reload();
+        showToast("Database reset successfully!", "success");
+        // Reload after a short delay so user sees the toast
+        setTimeout(() => window.location.reload(), 1500);
       } catch (err) {
-        alert("Failed to reset database");
-      } finally {
+        showToast("Failed to reset database", "error");
         setResetting(false);
       }
     }

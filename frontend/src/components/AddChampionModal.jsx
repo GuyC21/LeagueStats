@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { createChampion } from "../api/champions";
+import { useToast } from "./Toast";
 
 export function AddChampionModal({ onClose, onChampionAdded }) {
+  const { showToast } = useToast();
   const [formData, setFormData] = useState({
     name: "",
     champion_class: "Fighter",
@@ -21,10 +23,13 @@ export function AddChampionModal({ onClose, onChampionAdded }) {
     setError(null);
     try {
       await createChampion(formData);
+      showToast(`Champion ${formData.name} added successfully!`, "success");
       onChampionAdded(); // Refresh list or notify
       onClose();
     } catch (err) {
-      setError("Failed to create champion. Check inputs.");
+      const errorMsg = "Failed to create champion. Check inputs.";
+      setError(errorMsg);
+      showToast(errorMsg, "error");
     } finally {
       setLoading(false);
     }

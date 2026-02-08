@@ -1,14 +1,29 @@
 import { useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
-import { getChampionById } from "../api/champions";
+import { useNavigate, useParams } from "react-router-dom";
+import { getChampionById, deleteChampion } from "../api/champions";
 import { getChampionSkins, getRiotName } from "../api/riot";
-import { EditChampionModal, ChatSection } from "../components";
+import { EditChampionModal, ChatSection, useToast } from "../components";
 
 function ChampionDetail() {
   const { id } = useParams();
+  const navigate = useNavigate();
+  const { showToast } = useToast();
   const [champ, setChamp] = useState(null);
   const [skins, setSkins] = useState([]);
   const [isEditOpen, setIsEditOpen] = useState(false);
+
+  const handleDelete = async () => {
+    if (!champ) return;
+    if (window.confirm(`Are you sure you want to delete ${champ.name}?`)) {
+      try {
+        await deleteChampion(champ.id);
+        showToast(`${champ.name} deleted successfully`, "success");
+        navigate("/");
+      } catch (err) {
+        showToast("Failed to delete champion", "error");
+      }
+    }
+  };
 
   useEffect(() => {
     setChamp(null); // Force reset to show loading state and unmount children
@@ -113,6 +128,21 @@ function ChampionDetail() {
               }}
             >
               Edit Champion
+            </button>
+            <button
+              onClick={handleDelete}
+              style={{
+                width: "100%",
+                padding: "10px",
+                marginTop: "10px",
+                background: "#dc3545",
+                color: "white",
+                border: "none",
+                borderRadius: "4px",
+                cursor: "pointer",
+              }}
+            >
+              Delete Champion
             </button>
           </div>
         )}

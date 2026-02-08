@@ -8,6 +8,13 @@ export default defineConfig({
       babel: {
         plugins: [['babel-plugin-react-compiler']],
       },
+      // Exclude test files from React Compiler
+      exclude: /\.test\.(js|jsx|ts|tsx)$/,
     }),
   ],
+  test: {
+    globals: true,
+    environment: 'jsdom',
+    include: ['src/**/*.test.{js,jsx,ts,tsx}'],
+  },
 })

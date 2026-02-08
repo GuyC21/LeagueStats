@@ -68,6 +68,18 @@ export async function updateChampion(id, championData) {
   }
 }
 
+export async function deleteChampion(id) {
+  try {
+    await axios.delete(`${API_URL}champions/${id}`, {
+      headers: getAuthHeader()
+    });
+    return true;
+  } catch (err) {
+    console.error("Error deleting champion:", err);
+    throw err;
+  }
+}
+
 export async function getChampionById(id) {
   try {
     const res = await axios.get(`${API_URL}champions/${id}`);
