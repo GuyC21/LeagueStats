@@ -917,3 +917,215 @@ body {
   }
 }
 
+
+/* Recommendations Section */
+.recommendations-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.recommendations-top-row {
+  display: grid;
+  grid-template-columns: 350px 1fr; /* Fixed width for spells, rest for items */
+  gap: 30px;
+  width: 100%;
+}
+
+.runes-card {
+  width: 100%;
+  box-sizing: border-box; /* Ensure padding doesn't overflow width */
+}
+
+.recommendation-card {
+  background: rgba(30, 30, 35, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.recommendation-card h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--accent);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+}
+
+/* Spells Card */
+.spells-card .spells-display {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.spell-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  cursor: help;
+}
+
+.spell-item img {
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}
+
+.spell-item span {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Items Card */
+.items-row-container {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+}
+
+.items-section h4 {
+  margin: 0 0 10px 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.items-list {
+  display: flex;
+  gap: 8px;
+}
+
+.item-wrapper {
+  cursor: help;
+}
+
+.items-list img {
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
+  border: 1px solid #444;
+  transition: border-color 0.2s;
+}
+
+.items-list img:hover {
+  border-color: var(--accent);
+}
+
+/* Rune Tree UI */
+.runes-card.full-width {
+  width: 100%;
+}
+
+.rune-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rune-row {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.rune-item {
+  position: relative;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  cursor: help;
+}
+
+.rune-item img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: block;
+  /* Default border for unselected */
+  border: 2px solid transparent; 
+  padding: 2px;
+  filter: grayscale(100%);
+  opacity: 0.3;
+}
+
+/* Keystone logic */
+.rune-item.keystone img {
+  width: 48px;
+  height: 48px;
+}
+
+/* Active State */
+.rune-item.active img {
+  opacity: 1;
+  filter: grayscale(0%);
+  border-color: var(--accent);
+  box-shadow: 0 0 10px rgba(83, 131, 232, 0.5);
+  background: rgba(83, 131, 232, 0.1);
+}
+
+/* Dimmed State Hover */
+.rune-item.dimmed:hover img {
+  opacity: 0.8;
+  filter: grayscale(0%);
+  transform: scale(1.1);
+}
+
+/* Secondary Tree adjustments */
+.secondary-tree .rune-item img {
+  width: 28px;
+  height: 28px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .recommendations-top-row {
+    grid-template-columns: 1fr;
+  }
+  
+  .runes-display {
+    flex-direction: column;
+    align-items: center;
+    gap: 30px !important;
+  }
+}
+
+/* Custom Tooltips */
+.has-tooltip {
+  position: relative;
+  cursor: help;
+}
+
+.has-tooltip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 120%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(15, 15, 20, 0.95);
+  border: 1px solid var(--accent);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.2s ease;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  font-weight: 600;
+  visibility: hidden;
+}
+
+.has-tooltip:hover::after {
+  opacity: 1;
+  visibility: visible;
+  bottom: 130%;
+}

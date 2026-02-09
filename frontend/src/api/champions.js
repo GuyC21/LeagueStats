@@ -140,3 +140,12 @@ export async function chatWithChampion(championName, message) {
     throw err;
   }
 }
+export async function getChampionRecommendations(id) {
+  try {
+    const res = await axios.get(`${API_URL}champions/${id}/recommendations`);
+    return res.data;
+  } catch (err) {
+    console.warn("Could not load recommendations for this champion", err);
+    return null;
+  }
+}

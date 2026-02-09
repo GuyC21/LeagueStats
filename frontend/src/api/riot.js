@@ -1,6 +1,6 @@
 import axios from "axios";
 
-async function getLatestVersion() {
+export async function getLatestVersion() {
   try {
     const res = await axios.get(
       "https://ddragon.leagueoflegends.com/api/versions.json"
@@ -47,5 +47,43 @@ export async function getChampionSkins(name) {
   } catch (err) {
     console.warn("Could not load skins", err);
     return [];
+  }
+}
+export async function getRunes() {
+  const version = await getLatestVersion();
+  try {
+    const res = await axios.get(
+      `https://ddragon.leagueoflegends.com/cdn/${version}/data/en_US/runesReforged.json`
+    );
+    return res.data;
+  } catch (err) {
+    console.error("Error fetching runes:", err);
+    return [];
+  }
+}
+
+export async function getSummonerSpells() {
+  const version = await getLatestVersion();
+  try {
+    const res = await axios.get(
+      `https://ddragon.leagueoflegends.com/cdn/${version}/data/en_US/summoner.json`
+    );
+    return res.data.data;
+  } catch (err) {
+    console.error("Error fetching spells:", err);
+    return {};
+  }
+}
+
+export async function getItems() {
+  const version = await getLatestVersion();
+  try {
+    const res = await axios.get(
+      `https://ddragon.leagueoflegends.com/cdn/${version}/data/en_US/item.json`
+    );
+    return res.data.data;
+  } catch (err) {
+    console.error("Error fetching items:", err);
+    return {};
   }
 }

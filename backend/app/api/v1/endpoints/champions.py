@@ -5,6 +5,8 @@ from app.crud import champion as crud_champion
 from app.models.champion import Champion
 from app.models.champion import ChampionCreate, ChampionUpdate, ChampionRead
 from app.seed import seed_db
+from app.schemas.recommendation import RecommendationRead
+from app.crud import recommendation as crud_rec
 
 router = APIRouter()
 
@@ -63,6 +65,24 @@ def read_champion(champion_id: int, session: Session = Depends(get_session)):
     if not db_champion:
         raise HTTPException(status_code=404, detail="Champion not found")
     return db_champion
+
+
+@router.get("/{champion_id}/recommendations", response_model=RecommendationRead)
+def read_champion_recommendations(
+    champion_id: int, session: Session = Depends(get_session)
+):
+    """
+    Get recommended builds, runes, and summoner spells for a champion.
+    Returns 404 if no recommendations exist for this champion.
+    """
+    db_champion = crud_champion.get_champion(session=session, champion_id=champion_id)
+    if not db_champion:
+        raise HTTPException(status_code=404, detail="Champion not found")
+    
+    recs = crud_rec.get_recommendations(db_champion.name, db_champion.champion_class)
+    if not recs:
+        raise HTTPException(status_code=404, detail="Recommendations not found for this champion")
+    return recs
 
 
 @router.put("/{champion_id}", response_model=Champion)
